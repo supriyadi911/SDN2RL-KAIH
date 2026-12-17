@@ -265,11 +265,11 @@
                 <button onclick="App.navigate('rekap')" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-red-50 hover:text-secondary dark:hover:bg-gray-800 transition-colors" data-target="rekap">
                     <i class="fa-solid fa-table-list w-5"></i><span>Rekap Laporan</span>
                 </button>
-                <button id="nav-btn-logs-desktop" onclick="App.navigate('logs')" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-red-50 hover:text-secondary dark:hover:bg-gray-800 transition-colors" data-target="logs">
-                    <i class="fa-solid fa-shield-halved w-5"></i><span>Log Aktivitas</span>
-                </button>
                 <button id="nav-btn-settings-desktop" onclick="App.navigate('settings')" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-target="settings">
                     <i class="fa-solid fa-gear w-5"></i><span>Pengaturan</span>
+                </button>
+                <button id="nav-btn-logs-desktop" onclick="App.navigate('logs')" class="nav-btn hidden w-full flex items-center space-x-3 px-4 py-3 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-red-50 hover:text-red-600 dark:hover:bg-gray-800 transition-colors" data-target="logs">
+                    <i class="fa-solid fa-shield-halved w-5"></i><span>Log Aktivitas</span>
                 </button>
                 <button onclick="App.logoutTeacher()" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 text-red-600 dark:text-red-400 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors mt-2">
                     <i class="fa-solid fa-right-from-bracket w-5"></i><span>Keluar</span>
@@ -341,13 +341,13 @@
                 <i class="fa-solid fa-table-list text-lg mb-1"></i>
                 <span class="text-[9px] font-medium leading-tight mt-0.5 truncate w-full text-center">Rekap</span>
             </button>
-            <button id="nav-logs-mobile" onclick="App.navigate('logs')" class="hidden nav-btn-mobile flex-1 min-w-[55px] pb-2 flex flex-col items-center text-gray-400 hover:text-secondary transition-colors" data-target="logs">
-                <i class="fa-solid fa-shield-halved text-lg mb-1"></i>
-                <span class="text-[9px] font-medium leading-tight mt-0.5 truncate w-full text-center">Log</span>
-            </button>
             <button id="nav-settings-mobile" onclick="App.navigate('settings')" class="hidden nav-btn-mobile flex-1 min-w-[55px] pb-2 flex flex-col items-center text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors" data-target="settings">
                 <i class="fa-solid fa-gear text-lg mb-1"></i>
                 <span class="text-[9px] font-medium leading-tight mt-0.5 truncate w-full text-center">Setting</span>
+            </button>
+            <button id="nav-logs-mobile" onclick="App.navigate('logs')" class="hidden nav-btn-mobile flex-1 min-w-[55px] pb-2 flex flex-col items-center text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors" data-target="logs">
+                <i class="fa-solid fa-shield-halved text-lg mb-1"></i>
+                <span class="text-[9px] font-medium leading-tight mt-0.5 truncate w-full text-center">Log</span>
             </button>
             <button id="btn-logout-mobile" onclick="App.logoutTeacher()" class="hidden nav-btn-mobile flex-1 min-w-[55px] pb-2 flex flex-col items-center text-red-500 hover:text-red-700 transition-colors">
                 <i class="fa-solid fa-right-from-bracket text-lg mb-1"></i>
@@ -563,115 +563,283 @@
                 </div>
             </section>
 
-            <section id="view-logs" class="view-section slide-up w-full max-w-6xl mx-auto hidden">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                    <div>
-                        <h2 class="text-2xl font-bold border-l-4 border-red-500 pl-3 text-gray-800 dark:text-white flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved text-red-500"></i> Log Aktivitas & Deteksi Keamanan
-                        </h2>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 pl-4">Memantau seluruh aktivitas penting, percobaan login mencurigakan, akses ilegal, dan potensi serangan peretas secara real-time.</p>
+            <section id="view-rekap" class="view-section slide-up w-full max-w-6xl mx-auto hidden print-container">
+                <div id="print-header" class="hidden print:block w-full mb-6">
+                    <div class="flex items-center justify-between border-b-4 border-double border-black pb-4">
+                        <img id="print-logo" src="" class="h-20 w-20 object-contain" alt="Logo">
+                        <div class="text-center flex-1 px-4">
+                            <h2 id="print-school-name" class="text-2xl font-bold uppercase tracking-wider text-black"></h2>
+                            <p id="print-school-address" class="text-sm text-black"></p>
+                        </div>
+                        <div class="h-20 w-20"></div>
                     </div>
-                    <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end">
-                        <button onclick="App.syncSecurityLogsFromCloud()" class="px-3.5 py-2 bg-blue-100 text-primary border border-blue-200 rounded-lg text-xs sm:text-sm hover:bg-blue-200 dark:bg-blue-900/30 dark:border-blue-800 font-semibold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Log Cloud
-                        </button>
-                        <button onclick="App.exportSecurityLogsExcel()" class="px-3.5 py-2 bg-emerald-600 text-white rounded-lg text-xs sm:text-sm hover:bg-emerald-700 font-semibold shadow-sm transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-excel"></i> Ekspor Log
-                        </button>
-                        <button onclick="App.clearSecurityLogs()" class="px-3.5 py-2 bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs sm:text-sm hover:bg-red-200 dark:bg-red-900/30 dark:border-red-800 font-semibold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-trash-can"></i> Bersihkan Log
-                        </button>
+                    <div class="text-center mt-6 mb-4">
+                        <h3 class="text-lg font-bold uppercase text-black underline decoration-2 underline-offset-4">REKAPITULASI LAPORAN JURNAL</h3>
+                        <p id="print-school-year" class="text-sm text-black font-semibold mt-2"></p>
                     </div>
                 </div>
 
-                <!-- Ringkasan Indikator Keamanan -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-list-ul"></i></div>
-                        <div>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Total Log Tercatat</p>
-                            <p id="log-stat-total" class="text-xl font-extrabold text-gray-800 dark:text-white">0</p>
-                        </div>
-                    </div>
-                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-red-100 dark:border-red-900/40 shadow-sm flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-skull-crossbones"></i></div>
-                        <div>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Risiko Tinggi / Kritis</p>
-                            <p id="log-stat-high" class="text-xl font-extrabold text-red-600">0</p>
-                        </div>
-                    </div>
-                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-amber-100 dark:border-amber-900/40 shadow-sm flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-lock"></i></div>
-                        <div>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Gagal / Diblokir</p>
-                            <p id="log-stat-blocked" class="text-xl font-extrabold text-amber-600">0</p>
-                        </div>
-                    </div>
-                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex items-center gap-3">
-                        <div id="log-stat-status-icon" class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-check"></i></div>
-                        <div>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Status Sistem</p>
-                            <p id="log-stat-status" class="text-sm font-extrabold text-emerald-600">Aman Terkendali</p>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 no-print gap-4">
+                    <h2 class="text-2xl font-bold border-l-4 border-secondary pl-3 text-gray-800 dark:text-white">Rekap Laporan Siswa</h2>
+                    <div class="flex flex-col gap-2 w-full md:w-auto items-end">
+                        <button onclick="App.downloadRekapPDF()" class="w-full sm:w-auto px-4 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700 shadow-sm flex items-center justify-center font-semibold"><i class="fa-solid fa-file-pdf mr-2"></i> Cetak / Unduh PDF Rekap</button>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto justify-end">
+                            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/60 text-amber-800 dark:text-amber-200 text-xs font-medium">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 shrink-0"></i>
+                                <span>Klik sinkron manual terlebih dahulu agar rekap laporan terbaru tampil</span>
+                            </div>
+                            <button onclick="App.syncAllData(true)" class="w-full sm:w-auto px-4 py-2 bg-blue-100 text-primary border border-blue-200 rounded-lg text-sm hover:bg-blue-200 dark:bg-blue-900/30 dark:border-blue-800 shadow-sm font-semibold transition flex items-center justify-center shrink-0"><i class="fa-solid fa-rotate mr-2"></i> Sinkron Laporan (Manual)</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Filter Pencarian Log -->
-                <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 mb-6">
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
-                        <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Cari Aktivitas / Pengguna / IP / Perangkat</label>
-                            <input type="text" id="log-filter-search" oninput="App.renderSecurityLogs()" placeholder="Ketik kata kunci (cth: Login Gagal, Brute-Force, admin, Chrome)..." class="w-full px-3.5 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-primary/30">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Tingkat Resiko</label>
-                            <select id="log-filter-risk" onchange="App.renderSecurityLogs()" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none">
-                                <option value="all">Semua Tingkat Resiko</option>
-                                <option value="Kritis">Kritis</option>
-                                <option value="Tinggi">Tinggi</option>
-                                <option value="Sedang">Sedang</option>
-                                <option value="Rendah">Rendah</option>
+                <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 no-print mb-6">
+                    <h3 class="font-bold mb-4"><i class="fa-solid fa-filter text-primary"></i> Filter Data & Waktu</h3>
+                    <div class="flex flex-wrap gap-4 items-end">
+                        <div class="w-full sm:w-auto flex-1 min-w-[140px]">
+                            <label class="block text-sm mb-1">Kelas</label>
+                            <select id="filter-kelas" onchange="App.applyTeacherFilter()" class="w-full p-2 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none">
+                                <option value="all">Semua Kelas</option>
                             </select>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Status</label>
-                            <select id="log-filter-status" onchange="App.renderSecurityLogs()" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none">
-                                <option value="all">Semua Status</option>
-                                <option value="Berhasil">Berhasil</option>
-                                <option value="Gagal">Gagal</option>
-                                <option value="Diblokir">Diblokir</option>
-                                <option value="Mencurigakan">Mencurigakan</option>
+                        <div class="w-full sm:w-auto flex-1 min-w-[140px]">
+                            <label class="block text-sm mb-1">Periode</label>
+                            <select id="filter-tipe" onchange="App.handleFilterTypeChange()" class="w-full p-2 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none">
+                                <option value="all">Semua Waktu</option>
+                                <option value="harian">Harian</option>
+                                <option value="bulanan">Bulanan</option>
+                                <option value="semester">Semester</option>
+                                <option value="tahunan">Tahunan</option>
                             </select>
+                        </div>
+                        
+                        <div id="filter-val-harian" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1">Tanggal</label>
+                            <input type="date" id="filter-tanggal" onchange="App.applyTeacherFilter()" class="w-full p-2 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none">
+                        </div>
+
+                        <div id="filter-val-bulanan" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1">Bulan</label>
+                            <input type="month" id="filter-bulan" onchange="App.onMonthInputChange('rekap')" class="w-full p-2 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none">
+                        </div>
+
+                        <div id="filter-val-semester" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1">Semester</label>
+                            <select id="filter-semester" onchange="App.applyTeacherFilter()" class="w-full p-2 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none">
+                                <option value="1">Ganjil (Jul - Des)</option>
+                                <option value="2">Genap (Jan - Jun)</option>
+                            </select>
+                        </div>
+
+                        <div id="filter-val-tahun" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1">Tahun</label>
+                            <select id="filter-tahun" onchange="App.applyTeacherFilter()" class="w-full p-2 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none">
+                            </select>
+                        </div>
+
+                        <div id="filter-val-hari-efektif" class="w-full sm:w-auto flex-1 min-w-[155px]">
+                            <label class="block text-sm mb-1 font-semibold text-primary">Target Hari (Pembagi)</label>
+                            <input type="number" id="filter-hari-efektif" min="1" oninput="App.onManualEffectiveDaysChange('rekap', this)" onchange="App.onManualEffectiveDaysChange('rekap', this)" placeholder="Opsional (cth: 120)" class="w-full p-2 rounded-lg border border-blue-300 bg-blue-50 dark:bg-blue-900/30 dark:border-blue-700 outline-none focus:ring-2 focus:ring-primary transition font-semibold">
+                        </div>
+
+                        <div class="w-full sm:w-auto">
+                            <button onclick="App.resetTeacherFilter()" class="w-full px-6 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition border border-red-200 dark:border-red-800">Reset</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tabel Lengkap Log Aktivitas -->
-                <div class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex flex-wrap justify-between items-center gap-2">
-                        <h3 class="font-bold text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-radar text-red-500"></i> Tabel Audit Log Aktivitas
-                            <span id="log-filtered-badge" class="bg-gray-800 text-white text-[10px] px-2.5 py-0.5 rounded-full font-semibold">0 Baris</span>
-                        </h3>
-                        <span class="text-[11px] text-gray-500 dark:text-gray-400">Menampilkan aktivitas terbaru terlebih dahulu (maks. 500 entri lokal)</span>
+                <div class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden print-card print:overflow-visible print:border-none print:shadow-none print:rounded-none print:bg-transparent">
+                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gray-50 dark:bg-gray-800 no-print flex-wrap gap-2">
+                        <h3 class="font-bold flex flex-wrap items-center gap-2">Daftar Laporan <span id="badge-total-laporan" class="bg-primary text-white text-[10px] px-2.5 py-0.5 rounded-full shadow-sm font-medium">0 Siswa</span><span id="badge-belum-lapor" class="bg-red-500 text-white text-[10px] px-2.5 py-0.5 rounded-full shadow-sm font-medium">0 Belum Lapor</span><span id="badge-hari-efektif" class="bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 text-[10px] px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-700 font-semibold">Pembagi: Aktual</span></h3>
+                        <div class="flex gap-2">
+                            <button onclick="App.sendBelumLaporWA()" class="text-xs bg-green-100 text-green-700 hover:bg-green-200 px-3 py-1.5 rounded border border-green-200 transition font-semibold no-print flex items-center"><i class="fa-brands fa-whatsapp mr-1 text-sm"></i> WA Belum Lapor</button>
+                            <button onclick="App.deleteBulkReports()" class="text-xs bg-red-100 text-red-600 hover:bg-red-200 px-3 py-1.5 rounded border border-red-200 transition font-semibold no-print flex items-center"><i class="fa-solid fa-trash-can mr-1"></i> Hapus Terpilih</button>
+                        </div>
                     </div>
-                    <div class="overflow-x-auto max-h-[580px]">
-                        <table class="w-full text-left text-xs whitespace-nowrap">
-                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-200 uppercase tracking-wider sticky top-0 z-10">
-                                <tr>
-                                    <th class="px-3.5 py-3">Waktu</th>
-                                    <th class="px-3.5 py-3 text-center">Tingkat Resiko</th>
-                                    <th class="px-3.5 py-3">Pengguna</th>
-                                    <th class="px-3.5 py-3">Perangkat</th>
-                                    <th class="px-3.5 py-3">Lokasi Device</th>
-                                    <th class="px-3.5 py-3">Aksi</th>
-                                    <th class="px-3.5 py-3 text-center">Status</th>
-                                    <th class="px-3.5 py-3">Keterangan</th>
+                    <div class="overflow-x-auto print:overflow-visible">
+                        <table id="teacher-table" class="w-full text-left text-sm whitespace-nowrap print:whitespace-normal">
+                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 select-none">
+                                <tr class="text-xs uppercase tracking-wider">
+                                    <th class="px-4 py-3 w-10 no-print text-center"><input type="checkbox" id="check-all-reports" onchange="App.toggleCheckAllReports(this)" class="rounded text-primary focus:ring-primary h-4 w-4"></th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition" onclick="App.sortTable('tanggal')">
+                                        Tgl Terakhir <i id="sort-icon-tanggal" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition" onclick="App.sortTable('nisn')">
+                                        NISN <i id="sort-icon-nisn" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition" onclick="App.sortTable('nama')">
+                                        Nama Siswa <i id="sort-icon-nama" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition text-center" onclick="App.sortTable('kelas')">
+                                        Kelas <i id="sort-icon-kelas" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition text-center" onclick="App.sortTable('count')">
+                                        Jml Lapor <i id="sort-icon-count" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition text-center" onclick="App.sortTable('nilai')">
+                                        Capaian Nilai <i id="sort-icon-nilai" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition" onclick="App.sortTable('kategori')">
+                                        Kategori <i id="sort-icon-kategori" class="fa-solid fa-sort ml-1 text-gray-400"></i>
+                                    </th>
+                                    <th class="px-4 py-3 no-print text-right">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody id="security-logs-body" class="divide-y divide-gray-100 dark:divide-gray-700">
+                            <tbody id="teacher-table-body" class="divide-y divide-gray-100 dark:divide-gray-700">
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-rincian" class="view-section slide-up w-full max-w-6xl mx-auto hidden print-container">
+                <!-- Area Cetak Profesional 1 Lembar A4 Per Siswa -->
+                <div id="rincian-print-sheets" class="hidden print:block w-full"></div>
+
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 no-print gap-4">
+                    <h2 class="text-2xl font-bold border-l-4 border-secondary pl-3 text-gray-800 dark:text-white">Rincian Kategori Kebiasaan</h2>
+                    <div class="flex flex-col gap-2 w-full md:w-auto items-end">
+                        <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                            <button onclick="App.downloadRincianPDF('single')" class="w-full sm:w-auto px-4 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700 shadow-sm flex items-center justify-center font-semibold"><i class="fa-solid fa-file-pdf mr-2"></i> Unduh PDF Per Siswa (A4)</button>
+                            <button onclick="App.downloadRincianPDF('batch')" class="w-full sm:w-auto px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm hover:bg-indigo-700 shadow-sm flex items-center justify-center font-semibold" title="Unduh PDF laporan seluruh siswa di kelas terpilih (1 lembar A4 per siswa)"><i class="fa-solid fa-file-pdf mr-2"></i> Unduh PDF 1 Kelas (Per Siswa)</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto justify-end">
+                            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/60 text-amber-800 dark:text-amber-200 text-xs font-medium">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 shrink-0"></i>
+                                <span>Klik sinkron manual terlebih dahulu agar rincian laporan terbaru tampil</span>
+                            </div>
+                            <button onclick="App.syncAllData(true)" class="w-full sm:w-auto px-4 py-2 bg-blue-100 text-primary border border-blue-200 rounded-lg text-sm hover:bg-blue-200 dark:bg-blue-900/30 dark:border-blue-800 shadow-sm font-semibold transition flex items-center justify-center shrink-0"><i class="fa-solid fa-rotate mr-2"></i> Sinkron Laporan (Manual)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 no-print mb-6">
+                    <h3 class="font-bold mb-4 flex items-center"><i class="fa-solid fa-filter text-primary mr-2"></i> Filter Rincian</h3>
+                    <div class="flex flex-wrap gap-4 items-end">
+                        <div class="w-full sm:w-auto flex-1 min-w-[140px]">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Kelas</label>
+                            <select id="rincian-filter-kelas" onchange="App.onRincianKelasChange()" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                                <option value="all">Semua Kelas</option>
+                            </select>
+                        </div>
+                        <div class="w-full sm:w-auto flex-1 min-w-[140px]">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Siswa</label>
+                            <select id="rincian-filter-siswa" onchange="App.applyRincianFilter()" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                                <option value="all">Semua Siswa</option>
+                            </select>
+                        </div>
+                        <div class="w-full sm:w-auto flex-1 min-w-[140px]">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Periode</label>
+                            <select id="rincian-filter-tipe" onchange="App.handleRincianFilterTypeChange()" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                                <option value="all">Semua Waktu</option>
+                                <option value="harian">Harian</option>
+                                <option value="bulanan">Bulanan</option>
+                                <option value="semester">Semester</option>
+                                <option value="tahunan">Tahunan</option>
+                            </select>
+                        </div>
+                        
+                        <div id="rincian-val-harian" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Tanggal</label>
+                            <input type="date" id="rincian-filter-tanggal" onchange="App.applyRincianFilter()" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                        </div>
+
+                        <div id="rincian-val-bulanan" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Bulan</label>
+                            <input type="month" id="rincian-filter-bulan" onchange="App.onMonthInputChange('rincian')" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                        </div>
+
+                        <div id="rincian-val-semester" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Semester</label>
+                            <select id="rincian-filter-semester" onchange="App.applyRincianFilter()" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                                <option value="1">Ganjil (Jul - Des)</option>
+                                <option value="2">Genap (Jan - Jun)</option>
+                            </select>
+                        </div>
+
+                        <div id="rincian-val-tahun" class="w-full sm:w-auto flex-1 min-w-[140px] hidden">
+                            <label class="block text-sm mb-1 text-gray-600 dark:text-gray-400 font-medium">Tahun</label>
+                            <select id="rincian-filter-tahun" onchange="App.applyRincianFilter()" class="w-full p-2.5 rounded-lg border bg-gray-50 dark:bg-gray-800 dark:border-gray-600 outline-none focus:ring-2 focus:ring-primary/20">
+                            </select>
+                        </div>
+
+                        <div id="rincian-val-hari-efektif" class="w-full sm:w-auto flex-1 min-w-[155px]">
+                            <label class="block text-sm mb-1 font-semibold text-primary">Target Hari (Pembagi)</label>
+                            <input type="number" id="rincian-filter-hari-efektif" min="1" oninput="App.onManualEffectiveDaysChange('rincian', this)" onchange="App.onManualEffectiveDaysChange('rincian', this)" placeholder="Opsional (cth: 120)" class="w-full p-2.5 rounded-lg border border-indigo-200 bg-indigo-50/70 dark:bg-indigo-900/30 dark:border-indigo-700 outline-none focus:ring-2 focus:ring-primary transition font-semibold">
+                        </div>
+
+                        <div class="w-full sm:w-auto flex items-end">
+                            <button onclick="App.resetRincianFilter()" class="w-full px-6 py-2.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition border border-red-200 dark:border-red-800 font-medium">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 no-print print:hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 border-b pb-3 border-gray-100 dark:border-gray-700">
+                        <h3 class="font-bold text-lg">Tingkat Keterlaksanaan Kategori</h3>
+                        <span id="rincian-divisor-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-primary dark:bg-indigo-900/30 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800">Pembagi: Aktual</span>
+                    </div>
+                    <div id="rincian-summary-strip" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"></div>
+                    <div id="rincian-progress-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-data" class="view-section slide-up w-full max-w-6xl mx-auto hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold border-l-4 border-secondary pl-3 text-gray-800 dark:text-white">Data Master Sekolah</h2>
+                        <p id="master-sync-info" class="text-xs text-gray-500 dark:text-gray-400 mt-1 pl-4">Mode Hybrid: Data Siswa & Guru disinkronkan otomatis di latar belakang dari Spreadsheet.</p>
+                    </div>
+                    <button onclick="App.syncMasterData(true)" class="bg-blue-100 text-primary border border-blue-200 px-4 py-2 rounded-lg text-sm hover:bg-blue-200 dark:bg-blue-900/30 dark:border-blue-800 transition shadow-sm font-semibold flex items-center">
+                        <i class="fa-solid fa-rotate mr-2 text-lg"></i> Sinkronkan Data Master
+                    </button>
+                </div>
+                
+                <div id="data-master-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div id="master-siswa-container" class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col h-[650px]">
+                        <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-between items-center">
+                            <h3 class="font-bold flex items-center gap-2"><i class="fa-solid fa-user-graduate text-primary"></i> Data Siswa Master</h3>
+                            <span id="badge-sync-siswa" class="text-xs bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-lg font-semibold border border-indigo-200"><i class="fa-solid fa-cloud mr-1"></i> Hybrid Cloud (0)</span>
+                        </div>
+                        
+                        <div class="flex-1 overflow-y-auto p-4">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="text-gray-500 border-b border-gray-200 dark:border-gray-700">
+                                    <tr>
+                                        <th class="pb-2 w-10 text-center">No</th>
+                                        <th class="pb-2">NISN</th>
+                                        <th class="pb-2">Nama</th>
+                                        <th class="pb-2 text-center">Kelas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="master-siswa-body" class="divide-y divide-gray-100 dark:divide-gray-700">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="master-guru-container" class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col h-[650px]">
+                        <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-between items-center">
+                            <h3 class="font-bold flex items-center gap-2"><i class="fa-solid fa-chalkboard-user text-secondary"></i> Data & Akun Guru</h3>
+                            <span id="badge-sync-guru" class="text-xs bg-sky-100 text-sky-700 px-3 py-1.5 rounded-lg font-semibold border border-sky-200"><i class="fa-solid fa-cloud mr-1"></i> Hybrid Cloud (0)</span>
+                        </div>
+                        
+                        <div class="flex-1 overflow-y-auto p-4">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="text-gray-500 border-b border-gray-200 dark:border-gray-700">
+                                    <tr>
+                                        <th class="pb-2 w-10 text-center">No</th>
+                                        <th class="pb-2">Nama Guru</th>
+                                        <th class="pb-2 text-center">Kelas</th>
+                                        <th class="pb-2">Username</th>
+                                        <th class="pb-2">Password</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="master-guru-body" class="divide-y divide-gray-100 dark:divide-gray-700">
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -691,31 +859,26 @@
                         <h3 class="font-bold mb-4 border-b pb-2 dark:border-gray-700"><i class="fa-solid fa-school text-indigo-500 mr-2"></i> Identitas Sekolah</h3>
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-sm font-medium mb-1">Logo Sekolah (Unggah Base64 atau URL)</label>
-                                <div class="p-3.5 rounded-xl border border-dashed border-indigo-300 dark:border-indigo-700 bg-indigo-50/40 dark:bg-gray-800/60 space-y-3">
-                                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                                        <div class="w-16 h-16 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-                                            <img id="setting-logo-preview" src="" alt="Preview Logo" class="w-full h-full object-contain hidden">
-                                            <i id="setting-logo-placeholder" class="fa-solid fa-image text-2xl text-gray-300 dark:text-gray-600"></i>
-                                        </div>
-                                        <div class="flex-1 w-full space-y-2">
-                                            <div class="flex flex-wrap items-center gap-2">
-                                                <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold cursor-pointer transition shadow-sm">
-                                                    <i class="fa-solid fa-upload"></i> Unggah Gambar (Base64)
-                                                    <input type="file" id="setting-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="App.handleLogoFileUpload(event)">
-                                                </label>
-                                                <button type="button" onclick="App.clearLogoUpload()" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-300 rounded-lg text-xs font-semibold border border-red-200 dark:border-red-800 transition">
-                                                    <i class="fa-solid fa-trash-can mr-1"></i> Hapus Logo
-                                                </button>
-                                            </div>
-                                            <p id="setting-logo-info" class="text-[11px] text-gray-500 dark:text-gray-400">Pilih file PNG/JPG/WebP/SVG. Gambar otomatis dikompresi ke format Base64 agar tampil di Header, Splash Screen, dan Laporan PDF.</p>
-                                        </div>
+                                <label class="block text-sm font-medium mb-1.5">Logo Sekolah (Unggah Base64 atau URL)</label>
+                                <div class="p-3.5 rounded-xl border border-dashed border-indigo-200 dark:border-indigo-800 bg-indigo-50/40 dark:bg-gray-800/60 flex flex-col sm:flex-row items-center gap-4 mb-2.5">
+                                    <div class="w-16 h-16 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                                        <img id="setting-logo-preview-img" src="" alt="Preview Logo" class="w-full h-full object-contain hidden p-1">
+                                        <i id="setting-logo-preview-icon" class="fa-solid fa-image text-2xl text-gray-300 dark:text-gray-600"></i>
                                     </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">Data Base64 / URL Logo Aktif</label>
-                                        <input type="text" id="setting-logo" oninput="App.updateLogoPreviewUI()" placeholder="https://... atau data:image/png;base64,..." class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 outline-none text-xs font-mono">
+                                    <div class="flex-1 text-center sm:text-left min-w-0">
+                                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                                            <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg cursor-pointer transition shadow-sm">
+                                                <i class="fa-solid fa-upload"></i> Unggah Gambar (Base64)
+                                                <input type="file" id="setting-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="App.handleLogoFileUpload(event)">
+                                            </label>
+                                            <button type="button" onclick="App.removeSchoolLogo()" class="inline-flex items-center gap-1.5 px-3 py-2 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-800 transition">
+                                                <i class="fa-solid fa-trash"></i> Hapus Logo
+                                            </button>
+                                        </div>
+                                        <p id="setting-logo-info" class="text-[11px] text-gray-500 dark:text-gray-400">Format PNG/JPG/WebP/SVG. Gambar otomatis dikompresi menjadi Base64 agar aman disimpan ke Spreadsheet.</p>
                                     </div>
                                 </div>
+                                <input type="text" id="setting-logo" oninput="App.updateLogoPreview()" placeholder="https://... atau data:image/png;base64,..." class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 outline-none text-xs font-mono">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium mb-1">Nama Sekolah</label>
@@ -739,52 +902,52 @@
                     </div>
 
                     <div class="bg-white dark:bg-darkCard rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b pb-2 dark:border-gray-700">
-                            <h3 class="font-bold flex items-center"><i class="fa-solid fa-key text-amber-500 mr-2"></i> Keamanan Password Admin (Hash SHA-256)</h3>
-                            <span id="admin-hash-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300">Belum Disetel</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b pb-2.5 dark:border-gray-700">
+                            <h3 class="font-bold flex items-center"><i class="fa-solid fa-key text-emerald-500 mr-2"></i> Keamanan Password Admin (Hash SHA-256)</h3>
+                            <span id="admin-hash-status-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Belum Diatur</span>
                         </div>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
-                            Password Admin tidak pernah disimpan dalam bentuk teks biasa, melainkan dienkripsi satu arah menggunakan algoritma <strong>SHA-256 Hash</strong> agar aman dari pencurian kredensial.
-                        </p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">Password Admin dienkripsi satu arah menggunakan algoritma <strong>SHA-256</strong> sehingga teks asli password tidak pernah disimpan di memori lokal maupun database.</p>
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Hash SHA-256 Admin Aktif Saat Ini</label>
+                                <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Hash SHA-256 Admin Aktif Saat Ini</label>
                                 <div class="flex gap-2">
-                                    <input type="text" id="setting-admin-hash-current" readonly placeholder="Belum ada hash tersimpan (masih mengikuti verifikasi server GAS)" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800/80 font-mono text-[11px] text-gray-600 dark:text-gray-300 outline-none">
-                                    <button type="button" onclick="App.copyAdminHash()" class="px-3 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg text-xs font-semibold shrink-0" title="Salin nilai Hash SHA-256">
-                                        <i class="fa-solid fa-copy"></i>
-                                    </button>
+                                    <input type="text" id="admin-current-hash" readonly placeholder="Belum ada hash tersimpan..." class="flex-1 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800/80 text-[11px] font-mono text-gray-600 dark:text-gray-300 outline-none">
+                                    <button type="button" onclick="App.copyAdminHashValue('admin-current-hash')" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-lg text-xs font-semibold transition shrink-0" title="Salin Hash Aktif"><i class="fa-solid fa-copy"></i></button>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Username Admin</label>
-                                    <input type="text" id="setting-admin-username" placeholder="admin" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 outline-none text-sm">
-                                </div>
-                                <div id="wrap-admin-old-pass">
-                                    <label class="block text-sm font-medium mb-1">Password Admin Lama</label>
-                                    <input type="password" id="setting-admin-old-pass" placeholder="Isi jika hash sudah aktif" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 outline-none text-sm">
+                                    <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Password Admin Baru *</label>
+                                    <input type="password" id="admin-new-pass" oninput="App.previewAdminPasswordHash()" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Password Baru</label>
-                                    <input type="password" id="setting-admin-new-pass" oninput="App.updateAdminHashPreview()" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-1">Konfirmasi Password Baru</label>
-                                    <input type="password" id="setting-admin-confirm-pass" placeholder="Ulangi password baru" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 outline-none text-sm">
+                                    <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Konfirmasi Password Baru *</label>
+                                    <input type="password" id="admin-confirm-pass" placeholder="Ulangi password baru" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">Pratinjau Format Hash (SHA-256)</label>
-                                <input type="text" id="setting-admin-hash-preview" readonly placeholder="Hash SHA-256 akan terbentuk otomatis saat mengetik password baru..." class="w-full px-3 py-2 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-900/10 font-mono text-[11px] text-amber-800 dark:text-amber-300 outline-none">
+                                <label class="block text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">Pratinjau Hash SHA-256 (Otomatis)</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="admin-preview-hash" readonly placeholder="Ketik password baru untuk melihat hasil hash SHA-256..." class="flex-1 px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-900/20 text-[11px] font-mono text-emerald-800 dark:text-emerald-300 outline-none">
+                                    <button type="button" onclick="App.copyAdminHashValue('admin-preview-hash')" class="px-3 py-2 bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-semibold transition shrink-0" title="Salin Pratinjau Hash"><i class="fa-solid fa-copy"></i></button>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <button type="button" onclick="App.saveAdminPasswordHash()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition">
-                                    <i class="fa-solid fa-shield-halved mr-1.5"></i> Simpan Password Hash Admin
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" onclick="App.saveAdminPasswordHash()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-check"></i> Simpan Password Hash Admin
                                 </button>
-                                <button type="button" id="btn-reset-admin-hash" onclick="App.resetAdminPasswordHash()" class="hidden bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition">
-                                    Kembalikan ke Verifikasi Server GAS
+                                <button type="button" onclick="App.toggleGasHelperPanel()" class="bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-code"></i> Kode GAS Pendukung Hash & Log
                                 </button>
+                            </div>
+                            <div id="gas-security-helper" class="hidden mt-3 p-4 rounded-xl bg-slate-50 dark:bg-gray-800/80 border border-slate-200 dark:border-gray-700 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-circle-info text-primary mr-1"></i> Sinkronisasi Hash SHA-256 & Log Aktivitas di Spreadsheet</p>
+                                    <button type="button" onclick="App.copyGasSecurityCode()" class="px-3 py-1.5 bg-primary hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 shrink-0">
+                                        <i class="fa-solid fa-copy"></i> Salin Snippet Code.gs
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">Jika kolom <strong>Password</strong> Admin di sheet <em>Guru</em> atau kolom <strong>Admin Password Hash</strong> di sheet <em>Pengaturan Sekolah</em> belum ikut terperbarui otomatis, tambahkan handler aksi <code>updateAdminPassword</code> & auto-header kolom pada Google Apps Script lalu <strong>Deploy &rarr; Versi Baru</strong>.</p>
                             </div>
                         </div>
                     </div>
@@ -800,6 +963,133 @@
                             </label>
                             <button onclick="App.clearData()" class="bg-red-100 text-red-600 border border-red-200 px-4 py-2 rounded-lg text-sm hover:bg-red-200 dark:bg-red-900/30 dark:border-red-800"><i class="fa-solid fa-trash mr-1"></i> Hapus Memory Browser</button>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-logs" class="view-section slide-up w-full max-w-7xl mx-auto hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold border-l-4 border-red-600 pl-3 text-gray-800 dark:text-white flex items-center gap-2">
+                            <span>Log Aktivitas & Deteksi Keamanan</span>
+                        </h2>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 pl-4">Audit trail lengkap khusus Admin untuk memantau aktivitas mencurigakan, percobaan brute-force, inspeksi kode, dan akses ilegal.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                        <button onclick="App.syncActivityLogs(true)" class="px-3.5 py-2 bg-blue-100 text-primary border border-blue-200 rounded-lg text-xs sm:text-sm hover:bg-blue-200 dark:bg-blue-900/30 dark:border-blue-800 font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Log Cloud
+                        </button>
+                        <button onclick="App.exportLogsExcel()" class="px-3.5 py-2 bg-emerald-600 text-white rounded-lg text-xs sm:text-sm hover:bg-emerald-700 font-semibold shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-excel"></i> Ekspor Log (.xlsx)
+                        </button>
+                        <button onclick="App.clearActivityLogs()" class="px-3.5 py-2 bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs sm:text-sm hover:bg-red-200 dark:bg-red-900/30 dark:border-red-800 font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i> Bersihkan Log Lokal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Security KPI Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-list-ul text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide truncate">Total Log</p>
+                            <p id="log-kpi-total" class="text-2xl font-extrabold text-gray-800 dark:text-white">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-red-100 dark:border-red-900/40 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-skull-crossbones text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide truncate">Risiko Kritis / Tinggi</p>
+                            <p id="log-kpi-high" class="text-2xl font-extrabold text-red-600 dark:text-red-400">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-amber-100 dark:border-amber-900/40 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-lock text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide truncate">Gagal / Diblokir</p>
+                            <p id="log-kpi-blocked" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-emerald-100 dark:border-emerald-900/40 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-check text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide truncate">Aktivitas Aman</p>
+                            <p id="log-kpi-safe" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar Log Aktivitas -->
+                <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 mb-6">
+                    <div class="flex flex-wrap gap-3 items-end">
+                        <div class="flex-1 min-w-[200px]">
+                            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Cari Aktivitas</label>
+                            <input type="text" id="log-filter-search" oninput="App.renderActivityLogs()" placeholder="Cari pengguna, perangkat, IP/lokasi, aksi, atau keterangan..." class="w-full px-3.5 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-primary/30">
+                        </div>
+                        <div class="w-full sm:w-44">
+                            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Tingkat Resiko</label>
+                            <select id="log-filter-risk" onchange="App.renderActivityLogs()" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none">
+                                <option value="all">Semua Resiko</option>
+                                <option value="Kritis">Kritis</option>
+                                <option value="Tinggi">Tinggi</option>
+                                <option value="Sedang">Sedang</option>
+                                <option value="Rendah">Rendah</option>
+                            </select>
+                        </div>
+                        <div class="w-full sm:w-44">
+                            <label class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Status</label>
+                            <select id="log-filter-status" onchange="App.renderActivityLogs()" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm outline-none">
+                                <option value="all">Semua Status</option>
+                                <option value="Berhasil">Berhasil</option>
+                                <option value="Gagal">Gagal</option>
+                                <option value="Diblokir">Diblokir</option>
+                                <option value="Mencurigakan">Mencurigakan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button onclick="App.resetLogFilters()" class="px-4 py-2 text-xs font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800 transition">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Log Aktivitas Lengkap (8 Kolom) -->
+                <div class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="font-bold text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-radar text-red-500"></i>
+                            <span>Catatan Audit Keamanan Sistem</span>
+                            <span id="log-table-count" class="bg-gray-800 text-white text-[10px] px-2.5 py-0.5 rounded-full font-semibold">0 Entri</span>
+                        </h3>
+                        <span id="log-device-loc-badge" class="text-[11px] font-medium text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-primary"></i> Lokasi Sesi: Mendeteksi...
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 uppercase text-[11px] tracking-wider">
+                                <tr>
+                                    <th class="px-3.5 py-3 whitespace-nowrap">Waktu</th>
+                                    <th class="px-3.5 py-3 whitespace-nowrap text-center">Tingkat Resiko</th>
+                                    <th class="px-3.5 py-3 whitespace-nowrap">Pengguna</th>
+                                    <th class="px-3.5 py-3 min-w-[160px]">Perangkat</th>
+                                    <th class="px-3.5 py-3 min-w-[160px]">Lokasi Device</th>
+                                    <th class="px-3.5 py-3 whitespace-nowrap">Aksi</th>
+                                    <th class="px-3.5 py-3 whitespace-nowrap text-center">Status</th>
+                                    <th class="px-3.5 py-3 min-w-[220px]">Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-logs-tbody" class="divide-y divide-gray-100 dark:divide-gray-700">
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -875,17 +1165,29 @@
         document.addEventListener('contextmenu', event => event.preventDefault());
         
         document.addEventListener('keydown', function(e) {
+            let blockedShortcut = '';
             if (e.key === 'F12') {
                 e.preventDefault();
-                if (typeof App !== 'undefined' && App.logDevToolsAttempt) App.logDevToolsAttempt('Tombol F12 (DevTools)');
-            }
-            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+                blockedShortcut = 'F12 (DevTools)';
+            } else if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
                 e.preventDefault();
-                if (typeof App !== 'undefined' && App.logDevToolsAttempt) App.logDevToolsAttempt(`Ctrl+Shift+${e.key.toUpperCase()} (Inspect/Console)`);
-            }
-            if (e.ctrlKey && ['U', 'u'].includes(e.key)) {
+                blockedShortcut = `Ctrl+Shift+${e.key.toUpperCase()} (Inspect Element)`;
+            } else if (e.ctrlKey && ['U', 'u'].includes(e.key)) {
                 e.preventDefault();
-                if (typeof App !== 'undefined' && App.logDevToolsAttempt) App.logDevToolsAttempt('Ctrl+U (View Source)');
+                blockedShortcut = 'Ctrl+U (View Source)';
+            }
+
+            if (blockedShortcut && typeof App !== 'undefined' && typeof App.logActivity === 'function') {
+                const now = Date.now();
+                if (!App._lastDevToolsLogAt || (now - App._lastDevToolsLogAt) > 5000) {
+                    App._lastDevToolsLogAt = now;
+                    App.logActivity({
+                        risk: 'Tinggi',
+                        action: 'Percobaan Inspeksi Kode',
+                        status: 'Diblokir',
+                        note: `Shortcut ${blockedShortcut} terdeteksi dan diblokir otomatis oleh sistem keamanan.`
+                    });
+                }
             }
         });
 
@@ -897,10 +1199,12 @@
             currentAggregatedStudents: [],
             currentRekapEffectiveDays: 0,
             sortConfig: { key: 'nama', direction: 'asc' },
-            securityLogs: [],
-            deviceLocationCache: null,
-            failedLoginCount: 0,
-            loginLockUntil: 0,
+
+            // Security & Audit Log State (Khusus Admin)
+            activityLogs: [],
+            deviceLocation: '',
+            failedLoginAttempts: 0,
+            loginLockoutUntil: 0,
             _lastDevToolsLogAt: 0,
 
             // MODE HYBRID + CACHE 7 HARI + KONTROL VERSI:
@@ -925,7 +1229,6 @@
                 alamatSekolah: '',
                 tahunAjaran: '',
                 hariEfektif: '',
-                adminUsername: 'admin',
                 adminPasswordHash: '',
                 _flexibleTargetMigrated: true
             },
@@ -950,13 +1253,12 @@
             init() {
                 // 1. Muat seluruh data dari cache lokal (Instan 0 ms)
                 this.loadSettingsFromLocal();
-                this.loadSecurityLogsFromLocal();
-                this.loadFailedLoginState();
-                this.initDeviceLocation();
                 this.loadMasterFromLocal();
                 this.loadDataFromLocal();
                 this.loadProfileFromLocal();
                 this.loadPendingQueueFromLocal();
+                this.loadActivityLogsFromLocal();
+                this.detectDeviceLocation();
                 
                 // 2. Siapkan tanggal default & tampilan awal segera dari cache lokal
                 this.setTodayDateDefaults();
@@ -1321,13 +1623,14 @@
                             if (cfg['Alamat Sekolah']) this.settings.alamatSekolah = cfg['Alamat Sekolah'];
                             if (cfg['Tahun Ajaran']) this.settings.tahunAjaran = cfg['Tahun Ajaran'];
                             if (cfg['URL Logo']) this.settings.logoSekolah = cfg['URL Logo'];
+                            if (cfg['Admin Password Hash'] && this.isSha256Hash(cfg['Admin Password Hash'])) {
+                                this.settings.adminPasswordHash = String(cfg['Admin Password Hash']).trim().toLowerCase();
+                            }
                             if (cfg['Hari Efektif'] !== undefined || cfg['Target Hari'] !== undefined) {
                                 const rawCloudDays = cfg['Hari Efektif'] ?? cfg['Target Hari'];
                                 const cloudDays = parseInt(rawCloudDays, 10);
                                 this.settings.hariEfektif = (!isNaN(cloudDays) && cloudDays > 0) ? cloudDays : '';
                             }
-                            if (cfg['Admin Username']) this.settings.adminUsername = String(cfg['Admin Username']).trim();
-                            if (cfg['Admin Password Hash']) this.settings.adminPasswordHash = String(cfg['Admin Password Hash']).trim();
                             this.saveSettingsToLocal();
                             this.updateAppHeader();
                         }
@@ -1443,8 +1746,8 @@
             },
 
             navigate(viewName) {
-                const protectedViews = ['dashboard', 'data', 'rekap', 'logs', 'settings'];
-                const adminOnlyViews = ['data', 'logs', 'settings'];
+                const protectedViews = ['dashboard', 'data', 'rekap', 'settings', 'logs'];
+                const adminOnlyViews = ['data', 'settings', 'logs'];
 
                 if (protectedViews.includes(viewName) && !this.isTeacherLoggedIn) {
                     this.targetPendingView = viewName;
@@ -1452,15 +1755,14 @@
                     return;
                 }
 
-                // Pengaman hak akses: Data Master, Log Aktivitas & Pengaturan khusus untuk role Admin
+                // Pengaman hak akses: Data Master, Pengaturan & Log Aktivitas khusus untuk role Admin
                 const isAdmin = this.currentUser && String(this.currentUser.role).toLowerCase() === 'admin';
                 if (adminOnlyViews.includes(viewName) && !isAdmin) {
-                    this.recordActivityLog({
+                    this.logActivity({
                         risk: 'Tinggi',
-                        user: this.currentUser?.username || this.currentUser?.nama || 'Anonim',
-                        action: `Akses Ilegal Menu (${viewName})`,
+                        action: 'Akses Ilegal Menu Admin',
                         status: 'Diblokir',
-                        detail: `Pengguna non-admin (role: ${this.currentUser?.role || 'tamu'}) mencoba membuka halaman khusus Admin.`
+                        note: `Pengguna non-admin mencoba membuka menu terbatas "${viewName}".`
                     });
                     this.showToast('Akses ditolak! Menu ini hanya dapat diakses oleh Admin.', 'error');
                     this.navigate('dashboard');
@@ -1503,10 +1805,10 @@
                     this.renderRincian();
                 } else if (viewName === 'data') {
                     this.renderMasterData();
-                } else if (viewName === 'logs') {
-                    this.renderSecurityLogs();
                 } else if (viewName === 'settings') {
                     this.populateSettings();
+                } else if (viewName === 'logs') {
+                    this.renderActivityLogs();
                 }
 
                 const container = document.getElementById('view-container');
@@ -1576,17 +1878,18 @@
                 const err = document.getElementById('login-error');
                 const btn = document.getElementById('btn-submit-login');
 
-                // Proteksi anti brute-force: kunci sementara jika gagal login berulang
-                if (this.loginLockUntil && Date.now() < this.loginLockUntil) {
-                    const sisaDetik = Math.ceil((this.loginLockUntil - Date.now()) / 1000);
+                // Cek proteksi Brute-Force lockout
+                const nowMs = Date.now();
+                if (this.loginLockoutUntil && nowMs < this.loginLockoutUntil) {
+                    const sisaDetik = Math.ceil((this.loginLockoutUntil - nowMs) / 1000);
                     err.innerText = `Terlalu banyak percobaan gagal! Coba lagi dalam ${sisaDetik} detik.`;
                     err.classList.remove('hidden');
-                    this.recordActivityLog({
+                    this.logActivity({
                         risk: 'Kritis',
                         user: user || 'Anonim',
-                        action: 'Percobaan Login Saat Terkunci (Brute-Force)',
+                        action: 'Percobaan Login Saat Terkunci',
                         status: 'Diblokir',
-                        detail: `Mencoba login saat akun dalam masa penguncian keamanan (sisa ${sisaDetik} detik).`
+                        note: `Mencoba login saat masa kunci brute-force masih tersisa ${sisaDetik} detik.`
                     });
                     return;
                 }
@@ -1597,104 +1900,143 @@
                     return;
                 }
 
+                // Deteksi pola injeksi (SQLi / XSS) pada input username
+                const suspiciousPattern = /(<script|javascript:|onerror=|onload=|\bor\b\s+1\s*=\s*1|'--|;\s*drop\s+table|\bunion\s+select\b)/i;
+                if (suspiciousPattern.test(user) || suspiciousPattern.test(pass)) {
+                    err.innerText = 'Input mencurigakan terdeteksi dan diblokir oleh sistem keamanan!';
+                    err.classList.remove('hidden');
+                    this.logActivity({
+                        risk: 'Kritis',
+                        user: user.substring(0, 40),
+                        action: 'Deteksi Pola Injeksi / Serangan',
+                        status: 'Diblokir',
+                        note: `Pola input berbahaya (XSS/SQLi) terdeteksi pada formulir login.`
+                    });
+                    return;
+                }
+
+                if (!this.settings.sheetEndpoint && !this.settings.adminPasswordHash) {
+                    err.innerText = 'URL Database Spreadsheet belum diatur!';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
                 err.classList.add('hidden');
                 if (btn) {
                     btn.disabled = true;
-                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memverifikasi Hash...';
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memverifikasi...';
                 }
 
                 try {
                     const passHash = await this.sha256(pass);
-                    const adminUserNorm = String(this.settings.adminUsername || 'admin').trim().toLowerCase();
-                    const isTargetingAdmin = user.toLowerCase() === adminUserNorm;
-                    const hasLocalAdminHash = !!(this.settings.adminPasswordHash && /^[a-f0-9]{64}$/i.test(this.settings.adminPasswordHash));
+                    const isAdminUsername = user.toLowerCase() === 'admin';
+                    const storedAdminHash = (this.settings.adminPasswordHash || '').toLowerCase();
+                    let authenticatedUser = null;
+                    let serverMsg = '';
+                    let networkFailed = false;
 
-                    // 1. Jika login sebagai Admin dan Hash SHA-256 sudah aktif, verifikasi wajib berbasis Hash
-                    if (isTargetingAdmin && hasLocalAdminHash) {
-                        if (passHash.toLowerCase() === this.settings.adminPasswordHash.toLowerCase()) {
-                            this.resetFailedLoginState();
-                            this.isTeacherLoggedIn = true;
-                            this.currentUser = {
-                                username: this.settings.adminUsername || 'admin',
-                                nama: 'Administrator',
-                                role: 'admin',
-                                kelas: 'all'
-                            };
-                            this.recordActivityLog({
-                                risk: 'Rendah',
-                                user: `${this.currentUser.username} (Admin)`,
-                                action: 'Login Admin (SHA-256 Hash)',
-                                status: 'Berhasil',
-                                detail: 'Autentikasi Admin terverifikasi menggunakan hash SHA-256.'
-                            });
-                            this.closeLoginModal();
-                            this.showToast(`Selamat datang, ${this.currentUser.nama}!`, 'success');
-                            this.updateAuthUI();
-                            const nextView = this.targetPendingView || 'dashboard';
-                            this.targetPendingView = null;
-                            this.navigate(nextView);
-                            return;
-                        } else {
-                            this.handleFailedLoginAttempt(user, 'Hash password Admin tidak cocok (SHA-256 mismatch).');
-                            err.innerText = this.loginLockUntil > Date.now()
-                                ? 'Terdeteksi percobaan brute-force! Login dikunci 30 detik.'
-                                : 'Username atau password Admin salah!';
-                            err.classList.remove('hidden');
-                            return;
-                        }
-                    }
-
-                    if (!this.settings.sheetEndpoint) {
-                        err.innerText = 'URL Database Spreadsheet belum diatur!';
-                        err.classList.remove('hidden');
-                        return;
-                    }
-
-                    // 2. Verifikasi akun Guru (atau Admin pertama kali sebelum hash disetel) ke server GAS
-                    const res = await this.apiCall('login', '', { username: user, password: pass, passwordHash: passHash });
-
-                    if (res && res.status === 'success' && res.user) {
-                        this.resetFailedLoginState();
-                        this.isTeacherLoggedIn = true;
-                        this.currentUser = res.user;
-                        this.checkMasterVersion(res.masterVersion);
-
-                        const isAdmin = String(res.user.role).toLowerCase() === 'admin';
-                        // Konversi otomatis password Admin menjadi format Hash SHA-256 saat login Admin berhasil
-                        if (isAdmin && !hasLocalAdminHash) {
-                            this.settings.adminUsername = user;
-                            this.settings.adminPasswordHash = passHash;
-                            this.saveSettingsToLocal();
-                        }
-
-                        this.recordActivityLog({
-                            risk: 'Rendah',
-                            user: `${res.user.username || user} (${res.user.role || 'guru'})`,
-                            action: isAdmin ? 'Login Admin (Auto-Hash SHA-256)' : 'Login Guru',
-                            status: 'Berhasil',
-                            detail: `Login berhasil sebagai ${res.user.nama || user}${res.user.kelas && res.user.kelas !== 'all' ? ' - Kelas ' + res.user.kelas : ''}.`
+                    // 1. Jika Admin sudah memiliki Hash SHA-256 aktif dan cocok -> login aman terverifikasi SHA-256
+                    if (isAdminUsername && this.isSha256Hash(storedAdminHash) && passHash === storedAdminHash) {
+                        authenticatedUser = {
+                            nama: 'Administrator',
+                            username: user,
+                            role: 'admin',
+                            kelas: 'all'
+                        };
+                    } else if (this.settings.sheetEndpoint) {
+                        // 2. Verifikasi ke server GAS (mengirim hash SHA-256 sekaligus payload kompatibel)
+                        let res = await this.apiCall('login', '', {
+                            username: user,
+                            password: isAdminUsername && this.isSha256Hash(storedAdminHash) ? passHash : pass,
+                            passwordHash: passHash
                         });
 
+                        // Fallback: jika admin login memakai hash di GAS terbaru namun belum ada di cache lokal
+                        if ((!res || res.status !== 'success') && isAdminUsername && !this.isSha256Hash(storedAdminHash)) {
+                            const resHash = await this.apiCall('login', '', {
+                                username: user,
+                                password: passHash,
+                                passwordHash: passHash
+                            });
+                            if (resHash && resHash.status === 'success') res = resHash;
+                        }
+
+                        if (res && res.status === 'success' && res.user) {
+                            authenticatedUser = res.user;
+                            this.checkMasterVersion(res.masterVersion);
+                            // Otomatis migrasi & aktifkan Hash SHA-256 saat Admin pertama kali berhasil login
+                            if (String(res.user.role).toLowerCase() === 'admin' && !this.isSha256Hash(this.settings.adminPasswordHash)) {
+                                this.settings.adminPasswordHash = passHash;
+                                this.saveSettingsToLocal();
+                            }
+                        } else if (res && (res.error === 'network_error' || res.error === 'invalid_json')) {
+                            networkFailed = true;
+                        } else if (res && res.message) {
+                            serverMsg = res.message;
+                        }
+                    }
+
+                    if (authenticatedUser) {
+                        this.failedLoginAttempts = 0;
+                        this.loginLockoutUntil = 0;
+                        this.isTeacherLoggedIn = true;
+                        this.currentUser = authenticatedUser;
                         this.closeLoginModal();
-                        this.showToast(`Selamat datang, ${res.user.nama}!`, 'success');
+                        this.showToast(`Selamat datang, ${authenticatedUser.nama}!`, 'success');
                         this.updateAuthUI();
 
-                        const adminOnlyViews = ['data', 'logs', 'settings'];
+                        const isAdmin = String(authenticatedUser.role).toLowerCase() === 'admin';
+                        this.logActivity({
+                            risk: 'Rendah',
+                            user: `${authenticatedUser.nama} (${authenticatedUser.username || user} - ${authenticatedUser.role})`,
+                            action: isAdmin ? 'Login Admin (Hash SHA-256)' : 'Login Guru',
+                            status: 'Berhasil',
+                            note: isAdmin
+                                ? `Sesi Admin terverifikasi dengan SHA-256 (${passHash.substring(0, 12)}...).`
+                                : `Login guru berhasil untuk Kelas ${authenticatedUser.kelas || '-'}.`
+                        });
+
+                        const adminOnlyViews = ['data', 'settings', 'logs'];
                         let nextView = this.targetPendingView || 'dashboard';
                         if (!isAdmin && adminOnlyViews.includes(nextView)) {
                             nextView = 'dashboard';
                         }
                         this.targetPendingView = null;
                         this.navigate(nextView);
-                    } else if (res && (res.error === 'network_error' || res.error === 'invalid_json')) {
+                    } else if (networkFailed) {
                         err.innerText = 'Gagal terhubung ke server GAS. Periksa koneksi internet atau deploy terbaru.';
                         err.classList.remove('hidden');
+                        this.logActivity({
+                            risk: 'Sedang',
+                            user: user,
+                            action: 'Login Gagal (Jaringan)',
+                            status: 'Gagal',
+                            note: 'Tidak dapat menghubungi server GAS saat verifikasi login.'
+                        });
                     } else {
-                        this.handleFailedLoginAttempt(user, (res && res.message) ? res.message : 'Kredensial username/password ditolak server.');
-                        err.innerText = this.loginLockUntil > Date.now()
-                            ? 'Terdeteksi percobaan brute-force! Login dikunci 30 detik.'
-                            : ((res && res.message) ? res.message : 'Username atau password salah!');
+                        this.failedLoginAttempts = (this.failedLoginAttempts || 0) + 1;
+                        let riskLevel = this.failedLoginAttempts >= 3 ? 'Tinggi' : 'Sedang';
+                        let statusLog = 'Gagal';
+                        let noteLog = `Percobaan login gagal ke-${this.failedLoginAttempts} untuk username "${user}".`;
+
+                        if (this.failedLoginAttempts >= 5) {
+                            this.loginLockoutUntil = Date.now() + 30000; // Kunci 30 detik
+                            riskLevel = 'Kritis';
+                            statusLog = 'Diblokir';
+                            noteLog = `Indikasi serangan Brute-Force! ${this.failedLoginAttempts}x login gagal beruntun untuk "${user}". Akses login dikunci 30 detik.`;
+                            err.innerText = 'Terdeteksi terlalu banyak percobaan gagal! Login dikunci 30 detik.';
+                        } else {
+                            err.innerText = serverMsg || 'Username atau password salah!';
+                        }
+
                         err.classList.remove('hidden');
+                        this.logActivity({
+                            risk: riskLevel,
+                            user: user,
+                            action: this.failedLoginAttempts >= 5 ? 'Deteksi Brute-Force Login' : 'Login Gagal',
+                            status: statusLog,
+                            note: noteLog
+                        });
                     }
                 } catch (e) {
                     console.error("Login error:", e);
@@ -1710,13 +2052,13 @@
 
             logoutTeacher() {
                 this.confirmAction('Apakah Anda yakin ingin keluar dari Area Guru?', 'Keluar', () => {
-                    const prevUser = this.currentUser ? `${this.currentUser.username || this.currentUser.nama} (${this.currentUser.role || '-'})` : 'Pengguna';
-                    this.recordActivityLog({
+                    const prevUser = this.currentUser ? `${this.currentUser.nama} (${this.currentUser.role})` : 'Pengguna';
+                    this.logActivity({
                         risk: 'Rendah',
                         user: prevUser,
-                        action: 'Logout Sistem',
+                        action: 'Logout Sesi',
                         status: 'Berhasil',
-                        detail: 'Pengguna keluar dari sesi Area Guru / Admin secara normal.'
+                        note: 'Pengguna keluar dari sesi dengan aman.'
                     });
                     this.isTeacherLoggedIn = false;
                     this.currentUser = null;
@@ -1730,14 +2072,14 @@
                 const desktopMenu = document.getElementById('admin-menus-desktop');
                 const btnLoginDesktop = document.getElementById('btn-login-desktop');
                 const navDataDesktop = document.getElementById('nav-btn-data-desktop');
-                const navLogsDesktop = document.getElementById('nav-btn-logs-desktop');
                 const navSettingsDesktop = document.getElementById('nav-btn-settings-desktop');
+                const navLogsDesktop = document.getElementById('nav-btn-logs-desktop');
                 
                 const navDash = document.getElementById('nav-dashboard-mobile');
                 const navData = document.getElementById('nav-data-mobile');
                 const navRekap = document.getElementById('nav-rekap-mobile');
-                const navLogs = document.getElementById('nav-logs-mobile');
                 const navSettings = document.getElementById('nav-settings-mobile');
+                const navLogs = document.getElementById('nav-logs-mobile');
                 const btnLoginMobile = document.getElementById('btn-login-mobile');
                 const btnLogoutMobile = document.getElementById('btn-logout-mobile');
                 const navRincianMobile = document.getElementById('nav-rincian-mobile');
@@ -1748,16 +2090,16 @@
                     desktopMenu.classList.remove('hidden');
                     btnLoginDesktop.classList.add('hidden');
 
-                    // Tampilkan Data Master, Log Aktivitas & Pengaturan khusus untuk akun Admin
+                    // Tampilkan Data Master, Pengaturan & Log Aktivitas khusus untuk akun Admin
                     if (navDataDesktop) navDataDesktop.classList.toggle('hidden', !isAdmin);
-                    if (navLogsDesktop) navLogsDesktop.classList.toggle('hidden', !isAdmin);
                     if (navSettingsDesktop) navSettingsDesktop.classList.toggle('hidden', !isAdmin);
+                    if (navLogsDesktop) navLogsDesktop.classList.toggle('hidden', !isAdmin);
                     
                     navDash.classList.remove('hidden');
                     if (navData) navData.classList.toggle('hidden', !isAdmin);
                     navRekap.classList.remove('hidden');
-                    if (navLogs) navLogs.classList.toggle('hidden', !isAdmin);
                     if (navSettings) navSettings.classList.toggle('hidden', !isAdmin);
+                    if (navLogs) navLogs.classList.toggle('hidden', !isAdmin);
                     btnLogoutMobile.classList.remove('hidden');
                     btnLoginMobile.classList.add('hidden');
                     if (navRincianMobile) navRincianMobile.classList.toggle('hidden', isAdmin);
@@ -1765,689 +2107,18 @@
                     desktopMenu.classList.add('hidden');
                     btnLoginDesktop.classList.remove('hidden');
                     if (navDataDesktop) navDataDesktop.classList.add('hidden');
-                    if (navLogsDesktop) navLogsDesktop.classList.add('hidden');
                     if (navSettingsDesktop) navSettingsDesktop.classList.add('hidden');
+                    if (navLogsDesktop) navLogsDesktop.classList.add('hidden');
                     
                     navDash.classList.add('hidden');
                     if (navData) navData.classList.add('hidden');
                     navRekap.classList.add('hidden');
-                    if (navLogs) navLogs.classList.add('hidden');
                     if (navSettings) navSettings.classList.add('hidden');
+                    if (navLogs) navLogs.classList.add('hidden');
                     btnLogoutMobile.classList.add('hidden');
                     btnLoginMobile.classList.remove('hidden');
                     if (navRincianMobile) navRincianMobile.classList.remove('hidden');
                 }
-            },
-
-            // =========================================================================
-            // KEAMANAN: HASH SHA-256, DETEKSI HACKER, LOG AKTIVITAS & LOGO BASE64
-            // =========================================================================
-            sha256Fallback(str) {
-                const utf8 = unescape(encodeURIComponent(str));
-                const K = [
-                    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-                    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-                    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-                    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-                    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-                    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-                    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-                    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-                ];
-                let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-                const bytes = [];
-                for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
-                const bitLen = bytes.length * 8;
-                bytes.push(0x80);
-                while ((bytes.length % 64) !== 56) bytes.push(0);
-                const highBits = Math.floor(bitLen / 0x100000000);
-                const lowBits = bitLen >>> 0;
-                bytes.push((highBits >>> 24) & 0xff, (highBits >>> 16) & 0xff, (highBits >>> 8) & 0xff, highBits & 0xff);
-                bytes.push((lowBits >>> 24) & 0xff, (lowBits >>> 16) & 0xff, (lowBits >>> 8) & 0xff, lowBits & 0xff);
-
-                const rotr = (n, x) => (x >>> n) | (x << (32 - n));
-                const w = new Array(64);
-                for (let i = 0; i < bytes.length; i += 64) {
-                    for (let j = 0; j < 16; j++) {
-                        w[j] = (bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3];
-                    }
-                    for (let j = 16; j < 64; j++) {
-                        const s0 = rotr(7, w[j - 15]) ^ rotr(18, w[j - 15]) ^ (w[j - 15] >>> 3);
-                        const s1 = rotr(17, w[j - 2]) ^ rotr(19, w[j - 2]) ^ (w[j - 2] >>> 10);
-                        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
-                    }
-                    let [a, b, c, d, e, f, g, h] = H;
-                    for (let j = 0; j < 64; j++) {
-                        const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-                        const ch = (e & f) ^ ((~e) & g);
-                        const temp1 = (h + S1 + ch + K[j] + w[j]) | 0;
-                        const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-                        const maj = (a & b) ^ (a & c) ^ (b & c);
-                        const temp2 = (S0 + maj) | 0;
-                        h = g; g = f; f = e; e = (d + temp1) | 0;
-                        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
-                    }
-                    H = [(H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0, (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0];
-                }
-                return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
-            },
-
-            async sha256(str) {
-                const text = String(str || '');
-                try {
-                    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-                        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-                        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-                    }
-                } catch (e) {}
-                return this.sha256Fallback(text);
-            },
-
-            getDeviceInfo() {
-                const ua = navigator.userAgent || '';
-                let deviceType = /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : (/iPad|Tablet/i.test(ua) ? 'Tablet' : 'Desktop');
-                let os = 'OS Lain';
-                if (/Windows NT 10/i.test(ua)) os = 'Windows 10/11';
-                else if (/Windows/i.test(ua)) os = 'Windows';
-                else if (/Android/i.test(ua)) os = 'Android';
-                else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
-                else if (/Mac OS X/i.test(ua)) os = 'macOS';
-                else if (/Linux/i.test(ua)) os = 'Linux';
-
-                let browser = 'Browser';
-                if (/Edg\//i.test(ua)) browser = 'Edge';
-                else if (/OPR\//i.test(ua)) browser = 'Opera';
-                else if (/Chrome\//i.test(ua)) browser = 'Chrome';
-                else if (/Firefox\//i.test(ua)) browser = 'Firefox';
-                else if (/Safari\//i.test(ua)) browser = 'Safari';
-
-                const res = (window.screen && window.screen.width) ? `${window.screen.width}x${window.screen.height}` : '-';
-                return `${deviceType} • ${os} • ${browser} (${res})`;
-            },
-
-            async initDeviceLocation() {
-                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
-                const lang = navigator.language || 'id-ID';
-                const fallbackText = `${tz} (${lang})`;
-
-                try {
-                    const cached = sessionStorage.getItem('kaih_device_loc');
-                    if (cached) {
-                        this.deviceLocationCache = cached;
-                        return;
-                    }
-                } catch (e) {}
-
-                this.deviceLocationCache = fallbackText;
-                if (!navigator.onLine) return;
-
-                try {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 3500);
-                    const resp = await fetch('https://ipapi.co/json/', { signal: controller.signal });
-                    clearTimeout(timer);
-                    if (resp.ok) {
-                        const geo = await resp.json();
-                        const place = [geo.city, geo.region, geo.country_code].filter(Boolean).join(', ');
-                        const ipPart = geo.ip ? `IP: ${geo.ip}` : '';
-                        const combined = [place, ipPart, tz].filter(Boolean).join(' • ');
-                        if (combined) {
-                            this.deviceLocationCache = combined;
-                            try { sessionStorage.setItem('kaih_device_loc', combined); } catch (e) {}
-                        }
-                    }
-                } catch (e) {
-                    // Tetap gunakan zona waktu & bahasa perangkat jika layanan IP diblokir/offline
-                }
-            },
-
-            getDeviceLocationText() {
-                if (this.deviceLocationCache) return this.deviceLocationCache;
-                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
-                return `${tz} (${navigator.language || 'id-ID'})`;
-            },
-
-            loadFailedLoginState() {
-                try {
-                    this.failedLoginCount = parseInt(localStorage.getItem('kaih_failed_login_count') || '0', 10) || 0;
-                    this.loginLockUntil = parseInt(localStorage.getItem('kaih_login_lock_until') || '0', 10) || 0;
-                } catch (e) {
-                    this.failedLoginCount = 0;
-                    this.loginLockUntil = 0;
-                }
-            },
-
-            resetFailedLoginState() {
-                this.failedLoginCount = 0;
-                this.loginLockUntil = 0;
-                try {
-                    localStorage.removeItem('kaih_failed_login_count');
-                    localStorage.removeItem('kaih_login_lock_until');
-                } catch (e) {}
-            },
-
-            handleFailedLoginAttempt(username, reason) {
-                this.failedLoginCount = (this.failedLoginCount || 0) + 1;
-                let risk = 'Sedang';
-                let status = 'Gagal';
-                let action = 'Login Gagal';
-                let detail = `${reason} (Percobaan gagal ke-${this.failedLoginCount}).`;
-
-                if (this.failedLoginCount >= 5) {
-                    risk = 'Kritis';
-                    status = 'Diblokir';
-                    action = 'Indikasi Brute-Force Login';
-                    this.loginLockUntil = Date.now() + 30000;
-                    detail = `Terdeteksi ${this.failedLoginCount}x gagal login beruntun pada akun "${username}". Login dikunci sementara 30 detik.`;
-                } else if (this.failedLoginCount >= 3) {
-                    risk = 'Tinggi';
-                    status = 'Mencurigakan';
-                    action = 'Login Gagal Berulang';
-                    detail = `${this.failedLoginCount}x percobaan login gagal beruntun untuk "${username}". ${reason}`;
-                }
-
-                try {
-                    localStorage.setItem('kaih_failed_login_count', String(this.failedLoginCount));
-                    localStorage.setItem('kaih_login_lock_until', String(this.loginLockUntil));
-                } catch (e) {}
-
-                this.recordActivityLog({
-                    risk,
-                    user: username || 'Anonim',
-                    action,
-                    status,
-                    detail
-                });
-            },
-
-            logDevToolsAttempt(shortcutName) {
-                const now = Date.now();
-                if (now - this._lastDevToolsLogAt < 10000) return;
-                this._lastDevToolsLogAt = now;
-                const actor = this.currentUser
-                    ? `${this.currentUser.username || this.currentUser.nama} (${this.currentUser.role || '-'})`
-                    : (this.profile?.nama ? `${this.profile.nama} (Siswa)` : 'Pengunjung / Anonim');
-                this.recordActivityLog({
-                    risk: 'Tinggi',
-                    user: actor,
-                    action: 'Percobaan Inspeksi Kode / DevTools',
-                    status: 'Diblokir',
-                    detail: `Sistem memblokir pintasan ${shortcutName} yang berpotensi digunakan untuk inspeksi atau manipulasi klien.`
-                });
-            },
-
-            loadSecurityLogsFromLocal() {
-                try {
-                    const raw = localStorage.getItem('kaih_security_logs');
-                    const parsed = raw ? JSON.parse(raw) : [];
-                    this.securityLogs = Array.isArray(parsed) ? parsed : [];
-                } catch (e) {
-                    this.securityLogs = [];
-                }
-            },
-
-            saveSecurityLogsToLocal() {
-                try {
-                    if (this.securityLogs.length > 500) {
-                        this.securityLogs = this.securityLogs.slice(0, 500);
-                    }
-                    localStorage.setItem('kaih_security_logs', JSON.stringify(this.securityLogs));
-                } catch (e) {
-                    console.warn('Gagal menyimpan log aktivitas ke localStorage:', e);
-                }
-            },
-
-            recordActivityLog({ risk = 'Rendah', user = '', action = '-', status = 'Berhasil', detail = '', syncCloud = true } = {}) {
-                const now = new Date();
-                const pad = n => String(n).padStart(2, '0');
-                const waktu = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
-                const resolvedUser = user || (this.currentUser ? `${this.currentUser.username || this.currentUser.nama} (${this.currentUser.role || '-'})` : 'Anonim');
-                const entry = {
-                    id: `LOG-${Date.now()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
-                    waktu,
-                    risk,
-                    user: resolvedUser,
-                    device: this.getDeviceInfo(),
-                    location: this.getDeviceLocationText(),
-                    action,
-                    status,
-                    detail
-                };
-
-                this.securityLogs.unshift(entry);
-                this.saveSecurityLogsToLocal();
-
-                if (!document.getElementById('view-logs')?.classList.contains('hidden')) {
-                    this.renderSecurityLogs();
-                }
-
-                // Kirim salinan log ke Sheet "Log Aktivitas" secara non-blocking di latar belakang
-                if (syncCloud && this.settings.sheetEndpoint && navigator.onLine) {
-                    this.apiCall('create', 'Log Aktivitas', {
-                        data: {
-                            "ID Log": entry.id,
-                            "Waktu": entry.waktu,
-                            "Tingkat Resiko": entry.risk,
-                            "Pengguna": entry.user,
-                            "Perangkat": entry.device,
-                            "Lokasi Device": entry.location,
-                            "Aksi": entry.action,
-                            "Status": entry.status,
-                            "Keterangan": entry.detail
-                        }
-                    }).catch(() => {});
-                }
-            },
-
-            renderSecurityLogs() {
-                const tbody = document.getElementById('security-logs-body');
-                if (!tbody) return;
-
-                const searchVal = (document.getElementById('log-filter-search')?.value || '').trim().toLowerCase();
-                const riskVal = document.getElementById('log-filter-risk')?.value || 'all';
-                const statusVal = document.getElementById('log-filter-status')?.value || 'all';
-
-                const allLogs = Array.isArray(this.securityLogs) ? this.securityLogs : [];
-                const highCount = allLogs.filter(l => l.risk === 'Tinggi' || l.risk === 'Kritis').length;
-                const blockedCount = allLogs.filter(l => ['Gagal', 'Diblokir', 'Mencurigakan'].includes(l.status)).length;
-
-                const elTotal = document.getElementById('log-stat-total');
-                const elHigh = document.getElementById('log-stat-high');
-                const elBlocked = document.getElementById('log-stat-blocked');
-                const elStatus = document.getElementById('log-stat-status');
-                const elStatusIcon = document.getElementById('log-stat-status-icon');
-
-                if (elTotal) elTotal.innerText = allLogs.length;
-                if (elHigh) elHigh.innerText = highCount;
-                if (elBlocked) elBlocked.innerText = blockedCount;
-                if (elStatus && elStatusIcon) {
-                    const hasCritical = allLogs.some(l => l.risk === 'Kritis');
-                    if (hasCritical || highCount >= 5) {
-                        elStatus.innerText = 'Waspada Tinggi';
-                        elStatus.className = 'text-sm font-extrabold text-red-600';
-                        elStatusIcon.className = 'w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-600 flex items-center justify-center shrink-0';
-                        elStatusIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
-                    } else if (highCount > 0) {
-                        elStatus.innerText = 'Perlu Dipantau';
-                        elStatus.className = 'text-sm font-extrabold text-amber-600';
-                        elStatusIcon.className = 'w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center shrink-0';
-                        elStatusIcon.innerHTML = '<i class="fa-solid fa-eye"></i>';
-                    } else {
-                        elStatus.innerText = 'Aman Terkendali';
-                        elStatus.className = 'text-sm font-extrabold text-emerald-600';
-                        elStatusIcon.className = 'w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 flex items-center justify-center shrink-0';
-                        elStatusIcon.innerHTML = '<i class="fa-solid fa-shield-check"></i>';
-                    }
-                }
-
-                const filtered = allLogs.filter(l => {
-                    if (riskVal !== 'all' && l.risk !== riskVal) return false;
-                    if (statusVal !== 'all' && l.status !== statusVal) return false;
-                    if (searchVal) {
-                        const hay = `${l.waktu} ${l.risk} ${l.user} ${l.device} ${l.location} ${l.action} ${l.status} ${l.detail}`.toLowerCase();
-                        if (!hay.includes(searchVal)) return false;
-                    }
-                    return true;
-                });
-
-                const badge = document.getElementById('log-filtered-badge');
-                if (badge) badge.innerText = `${filtered.length} Baris`;
-
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">Belum ada catatan log aktivitas yang sesuai filter.</td></tr>`;
-                    return;
-                }
-
-                const riskBadgeMap = {
-                    'Kritis': 'bg-red-600 text-white border-red-700',
-                    'Tinggi': 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900/40 dark:text-red-300 dark:border-red-800',
-                    'Sedang': 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-800',
-                    'Rendah': 'bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-800'
-                };
-                const statusBadgeMap = {
-                    'Berhasil': 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800',
-                    'Gagal': 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800',
-                    'Diblokir': 'bg-red-100 text-red-700 border-red-300 dark:bg-red-900/40 dark:text-red-300 dark:border-red-800',
-                    'Mencurigakan': 'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:border-purple-800'
-                };
-
-                tbody.innerHTML = filtered.map(l => {
-                    const rCls = riskBadgeMap[l.risk] || riskBadgeMap['Rendah'];
-                    const sCls = statusBadgeMap[l.status] || statusBadgeMap['Berhasil'];
-                    const rowTint = l.risk === 'Kritis'
-                        ? 'bg-red-50/70 dark:bg-red-900/15'
-                        : (l.risk === 'Tinggi' ? 'bg-amber-50/40 dark:bg-amber-900/10' : '');
-                    return `
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition ${rowTint}">
-                            <td class="px-3.5 py-2.5 font-mono text-[11px] text-gray-600 dark:text-gray-300">${this.escapeHTML(l.waktu)}</td>
-                            <td class="px-3.5 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${rCls}">${this.escapeHTML(l.risk)}</span></td>
-                            <td class="px-3.5 py-2.5 font-bold text-gray-800 dark:text-gray-100">${this.escapeHTML(l.user)}</td>
-                            <td class="px-3.5 py-2.5 text-gray-600 dark:text-gray-300">${this.escapeHTML(l.device)}</td>
-                            <td class="px-3.5 py-2.5 text-gray-600 dark:text-gray-300">${this.escapeHTML(l.location)}</td>
-                            <td class="px-3.5 py-2.5 font-semibold text-gray-800 dark:text-gray-200">${this.escapeHTML(l.action)}</td>
-                            <td class="px-3.5 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${sCls}">${this.escapeHTML(l.status)}</span></td>
-                            <td class="px-3.5 py-2.5 whitespace-normal min-w-[220px] max-w-xs text-gray-600 dark:text-gray-300 leading-snug">${this.escapeHTML(l.detail)}</td>
-                        </tr>
-                    `;
-                }).join('');
-            },
-
-            async syncSecurityLogsFromCloud() {
-                if (!this.settings.sheetEndpoint) {
-                    this.showToast('URL Database Spreadsheet belum diatur!', 'error');
-                    return;
-                }
-                this.showLoading('Sinkronisasi Log Keamanan...', 'Menarik catatan Log Aktivitas dari Spreadsheet Cloud');
-                try {
-                    const res = await this.apiCall('read', 'Log Aktivitas');
-                    if (res && res.status === 'success' && Array.isArray(res.data)) {
-                        const map = new Map(this.securityLogs.map(item => [item.id || `${item.waktu}_${item.action}_${item.user}`, item]));
-                        res.data.forEach(row => {
-                            const entry = {
-                                id: row['ID Log'] || `CLD-${row['Waktu'] || Date.now()}-${row['Aksi'] || ''}`,
-                                waktu: String(row['Waktu'] || '-'),
-                                risk: String(row['Tingkat Resiko'] || 'Rendah'),
-                                user: String(row['Pengguna'] || '-'),
-                                device: String(row['Perangkat'] || '-'),
-                                location: String(row['Lokasi Device'] || '-'),
-                                action: String(row['Aksi'] || '-'),
-                                status: String(row['Status'] || 'Berhasil'),
-                                detail: String(row['Keterangan'] || '-')
-                            };
-                            map.set(entry.id, entry);
-                        });
-                        this.securityLogs = Array.from(map.values()).sort((a, b) => String(b.waktu).localeCompare(String(a.waktu))).slice(0, 500);
-                        this.saveSecurityLogsToLocal();
-                        this.renderSecurityLogs();
-                        this.showToast(`Berhasil menarik ${res.data.length} catatan log dari Cloud!`, 'success');
-                    } else {
-                        this.showToast('Belum ada sheet/data "Log Aktivitas" di Cloud atau koneksi bermasalah.', 'info');
-                    }
-                } catch (e) {
-                    this.showToast('Gagal menarik log aktivitas dari Cloud.', 'error');
-                } finally {
-                    this.hideLoading();
-                }
-            },
-
-            exportSecurityLogsExcel() {
-                if (typeof XLSX === 'undefined') {
-                    this.showToast('Pustaka Excel (XLSX) belum siap.', 'error');
-                    return;
-                }
-                if (!this.securityLogs || this.securityLogs.length === 0) {
-                    this.showToast('Tidak ada data log aktivitas untuk diekspor.', 'warning');
-                    return;
-                }
-                const rows = this.securityLogs.map((l, idx) => ({
-                    'No': idx + 1,
-                    'Waktu': l.waktu,
-                    'Tingkat Resiko': l.risk,
-                    'Pengguna': l.user,
-                    'Perangkat': l.device,
-                    'Lokasi Device': l.location,
-                    'Aksi': l.action,
-                    'Status': l.status,
-                    'Keterangan': l.detail
-                }));
-                const ws = XLSX.utils.json_to_sheet(rows);
-                const wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, 'Log Aktivitas');
-                XLSX.writeFile(wb, `Log_Keamanan_JIKA_HEBAT_${new Date().toISOString().split('T')[0]}.xlsx`);
-                this.recordActivityLog({
-                    risk: 'Rendah',
-                    action: 'Ekspor Log Aktivitas (Excel)',
-                    status: 'Berhasil',
-                    detail: `Mengekspor ${rows.length} baris log keamanan ke file Excel.`,
-                    syncCloud: false
-                });
-                this.showToast('Log aktivitas berhasil diekspor ke Excel!', 'success');
-            },
-
-            clearSecurityLogs() {
-                this.confirmAction('Hapus seluruh catatan log aktivitas yang tersimpan di perangkat ini? (Tindakan ini akan dicatat sebagai entri baru)', 'Bersihkan Log Lokal', () => {
-                    const prevCount = this.securityLogs.length;
-                    this.securityLogs = [];
-                    this.saveSecurityLogsToLocal();
-                    this.recordActivityLog({
-                        risk: 'Tinggi',
-                        action: 'Pembersihan Log Aktivitas Lokal',
-                        status: 'Berhasil',
-                        detail: `Admin membersihkan ${prevCount} entri log aktivitas lokal.`
-                    });
-                    this.renderSecurityLogs();
-                    this.showToast('Log aktivitas lokal telah dibersihkan.', 'success');
-                });
-            },
-
-            updateLogoPreviewUI() {
-                const input = document.getElementById('setting-logo');
-                const preview = document.getElementById('setting-logo-preview');
-                const placeholder = document.getElementById('setting-logo-placeholder');
-                const info = document.getElementById('setting-logo-info');
-                const val = (input?.value || '').trim();
-
-                if (val && preview && placeholder) {
-                    preview.src = val;
-                    preview.classList.remove('hidden');
-                    placeholder.classList.add('hidden');
-                    if (info) {
-                        if (val.startsWith('data:image/')) {
-                            const kb = (val.length / 1024).toFixed(1);
-                            info.innerText = `Format Base64 aktif (${kb} KB). Klik "Simpan Identitas" agar tersimpan permanen ke lokal & Cloud.`;
-                        } else {
-                            info.innerText = 'Format URL gambar aktif. Anda juga bisa mengunggah file gambar langsung ke Base64.';
-                        }
-                    }
-                } else if (preview && placeholder) {
-                    preview.src = '';
-                    preview.classList.add('hidden');
-                    placeholder.classList.remove('hidden');
-                    if (info) {
-                        info.innerText = 'Pilih file PNG/JPG/WebP/SVG. Gambar otomatis dikompresi ke format Base64 agar tampil di Header, Splash Screen, dan Laporan PDF.';
-                    }
-                }
-            },
-
-            handleLogoFileUpload(event) {
-                const file = event?.target?.files?.[0];
-                if (!file) return;
-
-                if (!file.type.startsWith('image/')) {
-                    this.showToast('File yang dipilih harus berupa gambar (PNG/JPG/WebP/SVG)!', 'error');
-                    event.target.value = '';
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const rawDataUrl = e.target.result;
-                    const img = new Image();
-                    img.onload = () => {
-                        try {
-                            const maxDim = 240;
-                            let w = img.naturalWidth || img.width || maxDim;
-                            let h = img.naturalHeight || img.height || maxDim;
-                            if (w > maxDim || h > maxDim) {
-                                const ratio = Math.min(maxDim / w, maxDim / h);
-                                w = Math.max(1, Math.round(w * ratio));
-                                h = Math.max(1, Math.round(h * ratio));
-                            }
-
-                            const canvas = document.createElement('canvas');
-                            canvas.width = w;
-                            canvas.height = h;
-                            const ctx = canvas.getContext('2d');
-                            ctx.clearRect(0, 0, w, h);
-                            ctx.drawImage(img, 0, 0, w, h);
-
-                            // Prioritaskan PNG agar transparansi logo terjaga; kompresi otomatis jika melebihi batas sel Google Sheet (~42 KB)
-                            let finalBase64 = canvas.toDataURL('image/png');
-                            if (finalBase64.length > 42000) {
-                                const smScale = 160 / Math.max(w, h);
-                                const sw = Math.max(1, Math.round(w * Math.min(1, smScale)));
-                                const sh = Math.max(1, Math.round(h * Math.min(1, smScale)));
-                                canvas.width = sw;
-                                canvas.height = sh;
-                                ctx.clearRect(0, 0, sw, sh);
-                                ctx.drawImage(img, 0, 0, sw, sh);
-                                finalBase64 = canvas.toDataURL('image/png');
-                                if (finalBase64.length > 42000) {
-                                    ctx.fillStyle = '#ffffff';
-                                    ctx.fillRect(0, 0, sw, sh);
-                                    ctx.drawImage(img, 0, 0, sw, sh);
-                                    finalBase64 = canvas.toDataURL('image/jpeg', 0.82);
-                                }
-                            }
-
-                            const logoInput = document.getElementById('setting-logo');
-                            if (logoInput) logoInput.value = finalBase64;
-                            this.settings.logoSekolah = finalBase64;
-                            this.saveSettingsToLocal();
-                            this.updateLogoPreviewUI();
-                            this.updateAppHeader();
-
-                            this.recordActivityLog({
-                                risk: 'Rendah',
-                                action: 'Unggah Logo Sekolah (Base64)',
-                                status: 'Berhasil',
-                                detail: `Logo "${file.name}" dikonversi ke Base64 (${(finalBase64.length / 1024).toFixed(1)} KB).`
-                            });
-                            this.showToast('Logo berhasil dikonversi ke Base64! Tekan "Simpan Identitas" untuk sinkron ke Cloud.', 'success');
-                        } catch (err) {
-                            console.error('Gagal mengonversi logo ke Base64:', err);
-                            this.showToast('Gagal memproses gambar logo.', 'error');
-                        }
-                    };
-                    img.onerror = () => {
-                        this.showToast('File gambar tidak dapat dibaca.', 'error');
-                    };
-                    img.src = rawDataUrl;
-                };
-                reader.readAsDataURL(file);
-                event.target.value = '';
-            },
-
-            clearLogoUpload() {
-                const logoInput = document.getElementById('setting-logo');
-                if (logoInput) logoInput.value = '';
-                this.settings.logoSekolah = '';
-                this.saveSettingsToLocal();
-                this.updateLogoPreviewUI();
-                this.updateAppHeader();
-                this.showToast('Logo dihapus dari pratinjau. Tekan "Simpan Identitas" untuk menyimpan ke Cloud.', 'info');
-            },
-
-            async updateAdminHashPreview() {
-                const newPass = document.getElementById('setting-admin-new-pass')?.value || '';
-                const previewEl = document.getElementById('setting-admin-hash-preview');
-                if (!previewEl) return;
-                if (!newPass) {
-                    previewEl.value = '';
-                    return;
-                }
-                previewEl.value = await this.sha256(newPass);
-            },
-
-            async saveAdminPasswordHash() {
-                if (!this.currentUser || String(this.currentUser.role).toLowerCase() !== 'admin') {
-                    this.showToast('Akses ditolak! Hanya Admin yang dapat mengubah password hash.', 'error');
-                    return;
-                }
-
-                const username = (document.getElementById('setting-admin-username')?.value || 'admin').trim();
-                const oldPass = document.getElementById('setting-admin-old-pass')?.value || '';
-                const newPass = document.getElementById('setting-admin-new-pass')?.value || '';
-                const confirmPass = document.getElementById('setting-admin-confirm-pass')?.value || '';
-
-                if (!username) {
-                    this.showToast('Username Admin tidak boleh kosong.', 'error');
-                    return;
-                }
-                if (newPass.length < 6) {
-                    this.showToast('Password baru minimal 6 karakter agar kuat terhadap serangan.', 'error');
-                    return;
-                }
-                if (newPass !== confirmPass) {
-                    this.showToast('Konfirmasi password baru tidak cocok!', 'error');
-                    return;
-                }
-
-                // Jika hash lama sudah aktif, verifikasi password lama terlebih dahulu
-                if (this.settings.adminPasswordHash) {
-                    if (!oldPass) {
-                        this.showToast('Masukkan Password Admin Lama terlebih dahulu untuk verifikasi.', 'warning');
-                        return;
-                    }
-                    const oldHash = await this.sha256(oldPass);
-                    if (oldHash.toLowerCase() !== this.settings.adminPasswordHash.toLowerCase()) {
-                        this.recordActivityLog({
-                            risk: 'Tinggi',
-                            action: 'Gagal Ubah Password Hash Admin',
-                            status: 'Diblokir',
-                            detail: 'Password lama tidak cocok saat percobaan perubahan hash Admin.'
-                        });
-                        this.showToast('Password Admin lama salah!', 'error');
-                        return;
-                    }
-                }
-
-                const newHash = await this.sha256(newPass);
-                this.settings.adminUsername = username;
-                this.settings.adminPasswordHash = newHash;
-                this.saveSettingsToLocal();
-
-                ['setting-admin-old-pass', 'setting-admin-new-pass', 'setting-admin-confirm-pass', 'setting-admin-hash-preview'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.value = '';
-                });
-
-                this.populateSettings();
-                this.recordActivityLog({
-                    risk: 'Sedang',
-                    action: 'Perubahan Password Hash Admin (SHA-256)',
-                    status: 'Berhasil',
-                    detail: `Hash SHA-256 untuk akun Admin "${username}" telah diperbarui (${newHash.substring(0, 12)}...).`
-                });
-
-                // Sinkronkan juga hash baru ke sheet Pengaturan Sekolah
-                await this.saveSettings();
-                this.showToast('Password Admin berhasil disimpan dalam format Hash SHA-256!', 'success');
-            },
-
-            copyAdminHash() {
-                const hashVal = this.settings.adminPasswordHash || '';
-                if (!hashVal) {
-                    this.showToast('Belum ada nilai Hash SHA-256 yang tersimpan.', 'warning');
-                    return;
-                }
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(hashVal).then(() => {
-                        this.showToast('Hash SHA-256 berhasil disalin ke clipboard!', 'success');
-                    }).catch(() => {
-                        this.showToast('Gagal menyalin otomatis. Silakan salin manual dari kotak hash.', 'warning');
-                    });
-                } else {
-                    const el = document.getElementById('setting-admin-hash-current');
-                    if (el) { el.select(); document.execCommand('copy'); }
-                    this.showToast('Hash SHA-256 berhasil disalin!', 'success');
-                }
-            },
-
-            resetAdminPasswordHash() {
-                this.confirmAction('Hapus hash SHA-256 lokal sehingga login Admin kembali mengikuti verifikasi server Google Apps Script?', 'Reset Hash Admin', () => {
-                    this.settings.adminPasswordHash = '';
-                    this.saveSettingsToLocal();
-                    this.populateSettings();
-                    this.recordActivityLog({
-                        risk: 'Tinggi',
-                        action: 'Reset Password Hash Admin',
-                        status: 'Berhasil',
-                        detail: 'Hash SHA-256 Admin dihapus; autentikasi dikembalikan ke server GAS.'
-                    });
-                    this.showToast('Hash Admin direset. Login Admin akan diverifikasi ulang oleh server GAS.', 'info');
-                });
             },
 
             saveDataToLocal() {
@@ -3368,11 +3039,11 @@
                         try {
                             this.data[idx] = reportObj;
                             this.saveDataToLocal();
-                            this.recordActivityLog({
+                            this.logActivity({
                                 risk: 'Sedang',
                                 action: 'Edit Laporan Jurnal',
                                 status: 'Berhasil',
-                                detail: `Mengubah laporan siswa ${reportObj.identitas.nama} (${reportObj.identitas.kelas}) tanggal ${reportObj.identitas.tanggal}.`
+                                note: `Mengubah laporan ID ${reportObj.id} milik ${reportObj.identitas.nama} (Kelas ${reportObj.identitas.kelas}).`
                             });
 
                             if (this.settings.sheetEndpoint) {
@@ -3510,15 +3181,15 @@
                     if (index > -1) {
                         this.showLoading('Menghapus Laporan...', 'Menghapus data dari penyimpanan lokal...');
                         try {
-                            const removedItem = this.data[index];
+                            const deletedTarget = this.data[index];
                             this.data.splice(index, 1);
                             this.saveDataToLocal();
                             this.applyTeacherFilter();
-                            this.recordActivityLog({
+                            this.logActivity({
                                 risk: 'Sedang',
                                 action: 'Hapus Laporan Jurnal',
                                 status: 'Berhasil',
-                                detail: `Menghapus laporan ID ${id} (${removedItem?.identitas?.nama || '-'} / ${removedItem?.identitas?.tanggal || '-'}).`
+                                note: `Menghapus laporan ID ${id} milik ${deletedTarget?.identitas?.nama || '-'}.`
                             });
 
                             if (this.settings.sheetEndpoint) {
@@ -3571,12 +3242,6 @@
                         this.data = this.data.filter(d => !idsToDelete.includes(String(d.id)));
                         this.saveDataToLocal();
                         this.applyTeacherFilter(); // Refresh rekap
-                        this.recordActivityLog({
-                            risk: 'Tinggi',
-                            action: 'Hapus Massal Riwayat Laporan',
-                            status: 'Berhasil',
-                            detail: `Menghapus ${idsToDelete.length} riwayat laporan untuk NISN ${nisn}.`
-                        });
 
                         if (this.settings.sheetEndpoint) {
                             let cloudSuccess = 0;
@@ -3640,11 +3305,11 @@
                         this.data = this.data.filter(d => !idsToDelete.includes(String(d.id)));
                         this.saveDataToLocal();
                         this.applyTeacherFilter();
-                        this.recordActivityLog({
+                        this.logActivity({
                             risk: 'Tinggi',
-                            action: 'Hapus Massal Laporan Siswa',
+                            action: 'Hapus Massal Laporan',
                             status: 'Berhasil',
-                            detail: `Menghapus ${idsToDelete.length} laporan dari ${checkedNodes.length} siswa terpilih.`
+                            note: `Menghapus ${idsToDelete.length} laporan dari ${checkedNodes.length} siswa terpilih.`
                         });
 
                         // Hapus secara cloud dengan indikator progres per data
@@ -5140,23 +4805,8 @@
                 if (document.getElementById('setting-alamat-sekolah')) document.getElementById('setting-alamat-sekolah').value = this.settings.alamatSekolah || '';
                 if (document.getElementById('setting-tahun-ajaran')) document.getElementById('setting-tahun-ajaran').value = this.settings.tahunAjaran || '';
                 if (document.getElementById('setting-hari-efektif')) document.getElementById('setting-hari-efektif').value = this.settings.hariEfektif || '';
-                if (document.getElementById('setting-admin-username')) document.getElementById('setting-admin-username').value = this.settings.adminUsername || 'admin';
-
-                const hashCurrentEl = document.getElementById('setting-admin-hash-current');
-                const hashBadgeEl = document.getElementById('admin-hash-status-badge');
-                const resetBtnEl = document.getElementById('btn-reset-admin-hash');
-                const hasHash = !!(this.settings.adminPasswordHash && /^[a-f0-9]{64}$/i.test(this.settings.adminPasswordHash));
-
-                if (hashCurrentEl) hashCurrentEl.value = hasHash ? this.settings.adminPasswordHash : '';
-                if (hashBadgeEl) {
-                    hashBadgeEl.innerText = hasHash ? 'Aktif (SHA-256)' : 'Belum Disetel';
-                    hashBadgeEl.className = hasHash
-                        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                        : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300';
-                }
-                if (resetBtnEl) resetBtnEl.classList.toggle('hidden', !hasHash);
-
-                this.updateLogoPreviewUI();
+                this.updateLogoPreview();
+                this.renderAdminHashUI();
             },
 
             async loadCloudSettings() {
@@ -5169,13 +4819,14 @@
                         if (latest['Alamat Sekolah']) this.settings.alamatSekolah = latest['Alamat Sekolah'];
                         if (latest['Tahun Ajaran']) this.settings.tahunAjaran = latest['Tahun Ajaran'];
                         if (latest['URL Logo']) this.settings.logoSekolah = latest['URL Logo'];
+                        if (latest['Admin Password Hash'] && this.isSha256Hash(latest['Admin Password Hash'])) {
+                            this.settings.adminPasswordHash = String(latest['Admin Password Hash']).trim().toLowerCase();
+                        }
                         if (latest['Hari Efektif'] !== undefined || latest['Target Hari'] !== undefined) {
                             const rawCloudDays = latest['Hari Efektif'] ?? latest['Target Hari'];
                             const cloudDays = parseInt(rawCloudDays, 10);
                             this.settings.hariEfektif = (!isNaN(cloudDays) && cloudDays > 0) ? cloudDays : '';
                         }
-                        if (latest['Admin Username']) this.settings.adminUsername = String(latest['Admin Username']).trim();
-                        if (latest['Admin Password Hash']) this.settings.adminPasswordHash = String(latest['Admin Password Hash']).trim();
                         
                         this.saveSettingsToLocal();
                         this.updateAppHeader();
@@ -5187,18 +4838,24 @@
 
             async saveSettings() {
                 if (!this.currentUser || String(this.currentUser.role).toLowerCase() !== 'admin') {
-                    this.recordActivityLog({
+                    this.logActivity({
                         risk: 'Tinggi',
-                        action: 'Percobaan Ubah Pengaturan Tanpa Hak Akses',
+                        action: 'Percobaan Ubah Pengaturan Ilegal',
                         status: 'Diblokir',
-                        detail: 'Percobaan memanggil fungsi saveSettings() oleh pengguna non-admin.'
+                        note: 'Upaya menyimpan pengaturan sekolah oleh pengguna non-admin.'
                     });
                     this.showToast('Akses ditolak! Hanya Admin yang dapat menyimpan pengaturan.', 'error');
                     return;
                 }
 
+                const logoVal = document.getElementById('setting-logo')?.value.trim() || '';
+                if (logoVal.length > 49000) {
+                    this.showToast('Ukuran Base64 logo terlalu besar (>49KB) untuk batas sel Spreadsheet. Unggah ulang agar dikompresi otomatis.', 'error');
+                    return;
+                }
+
                 this.settings.sheetEndpoint = document.getElementById('setting-sheet')?.value.trim() || '';
-                this.settings.logoSekolah = document.getElementById('setting-logo')?.value.trim() || '';
+                this.settings.logoSekolah = logoVal;
                 this.settings.namaSekolah = document.getElementById('setting-nama-sekolah')?.value.trim() || '';
                 this.settings.alamatSekolah = document.getElementById('setting-alamat-sekolah')?.value.trim() || '';
                 this.settings.tahunAjaran = document.getElementById('setting-tahun-ajaran')?.value.trim() || '';
@@ -5209,13 +4866,13 @@
 
                 this.saveSettingsToLocal();
                 this.updateAppHeader();
-                this.updateLogoPreviewUI();
+                this.updateLogoPreview();
 
-                this.recordActivityLog({
+                this.logActivity({
                     risk: 'Sedang',
-                    action: 'Simpan Pengaturan Sekolah',
+                    action: 'Ubah Pengaturan Sekolah',
                     status: 'Berhasil',
-                    detail: `Memperbarui identitas sekolah (${this.settings.namaSekolah || '-'}), logo (${this.settings.logoSekolah.startsWith('data:image/') ? 'Base64' : (this.settings.logoSekolah ? 'URL' : 'Kosong')}), dan target hari (${this.settings.hariEfektif || 'Aktual'}).`
+                    note: `Memperbarui identitas sekolah (${this.settings.namaSekolah || '-'}) & logo (${logoVal.startsWith('data:image/') ? 'Base64' : (logoVal ? 'URL' : 'Kosong')}).`
                 });
 
                 // Terapkan pembagi baru ke seluruh input target hari
@@ -5233,7 +4890,6 @@
                             "Tahun Ajaran": this.settings.tahunAjaran,
                             "URL Logo": this.settings.logoSekolah,
                             "Hari Efektif": this.settings.hariEfektif || "",
-                            "Admin Username": this.settings.adminUsername || "admin",
                             "Admin Password Hash": this.settings.adminPasswordHash || "",
                             "Waktu Update": new Date().toISOString()
                         };
@@ -5312,12 +4968,6 @@
 
             clearData() {
                 this.confirmAction('Apakah Anda yakin ingin menghapus seluruh penyimpanan data lokal di browser ini?', 'Hapus Memory Browser', () => {
-                    this.recordActivityLog({
-                        risk: 'Tinggi',
-                        action: 'Hapus Memory Browser Lokal',
-                        status: 'Berhasil',
-                        detail: 'Admin menghapus seluruh cache lokal (laporan, pengaturan, dan data master).'
-                    });
                     localStorage.removeItem('kaih_data');
                     localStorage.removeItem('kaih_settings');
                     localStorage.removeItem('kaih_profile');
@@ -5449,14 +5099,10 @@
 
             loadImageAsDataURL(url) {
                 if (!url) return Promise.resolve(null);
-                // Jika sudah berformat Base64 PNG/JPEG, kembalikan langsung tanpa memuat ulang lintas domain
-                if (typeof url === 'string' && /^data:image\/(png|jpeg|jpg);base64,/i.test(url)) {
-                    return Promise.resolve(url);
-                }
                 return new Promise((resolve) => {
                     try {
                         const img = new Image();
-                        if (typeof url === 'string' && !url.startsWith('data:')) {
+                        if (!String(url).startsWith('data:')) {
                             img.crossOrigin = 'anonymous';
                         }
                         const timer = setTimeout(() => resolve(null), 3500);
@@ -5470,7 +5116,7 @@
                                 ctx.drawImage(img, 0, 0);
                                 resolve(canvas.toDataURL('image/png'));
                             } catch (err) {
-                                resolve(null);
+                                resolve(String(url).startsWith('data:image/png') ? url : null);
                             }
                         };
                         img.onerror = () => {
@@ -6993,6 +6639,699 @@
                     
                     if (splashIcon) splashIcon.classList.remove('hidden');
                 }
+            },
+
+            // =========================================================================
+            // FITUR KEAMANAN ADMIN: HASH SHA-256, LOGO BASE64, & LOG AKTIVITAS PERETAS
+            // =========================================================================
+
+            isSha256Hash(str) {
+                return typeof str === 'string' && /^[a-f0-9]{64}$/i.test(str.trim());
+            },
+
+            async sha256(message) {
+                const text = String(message ?? '');
+                // Gunakan Web Crypto API jika tersedia (HTTPS / localhost)
+                try {
+                    if (window.crypto && window.crypto.subtle) {
+                        const msgBuffer = new TextEncoder().encode(text);
+                        const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+                        const hashArray = Array.from(new Uint8Array(hashBuffer));
+                        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    }
+                } catch (e) {}
+
+                // Fallback murni JavaScript SHA-256 (FIPS 180-4) agar tetap berjalan offline / file://
+                const utf8 = unescape(encodeURIComponent(text));
+                const words = [];
+                for (let i = 0; i < utf8.length; i++) {
+                    words[i >> 2] |= (utf8.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+                }
+                const bitLen = utf8.length * 8;
+                words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+                words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
+
+                const K = [
+                    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+                    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+                    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+                    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+                    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+                    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+                    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+                    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+                ];
+                let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+                const rrot = (x, n) => (x >>> n) | (x << (32 - n));
+                const W = new Array(64);
+
+                for (let i = 0; i < words.length; i += 16) {
+                    for (let t = 0; t < 16; t++) W[t] = words[i + t] | 0;
+                    for (let t = 16; t < 64; t++) {
+                        const s0 = rrot(W[t - 15], 7) ^ rrot(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+                        const s1 = rrot(W[t - 2], 17) ^ rrot(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+                        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+                    }
+                    let [a, b, c, d, e, f, g, h] = H;
+                    for (let t = 0; t < 64; t++) {
+                        const S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+                        const ch = (e & f) ^ ((~e) & g);
+                        const temp1 = (h + S1 + ch + K[t] + W[t]) | 0;
+                        const S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+                        const maj = (a & b) ^ (a & c) ^ (b & c);
+                        const temp2 = (S0 + maj) | 0;
+                        h = g; g = f; f = e; e = (d + temp1) | 0;
+                        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+                    }
+                    H = [
+                        (H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+                        (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0
+                    ];
+                }
+                return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+            },
+
+            renderAdminHashUI() {
+                const badge = document.getElementById('admin-hash-status-badge');
+                const curInput = document.getElementById('admin-current-hash');
+                const hasHash = this.isSha256Hash(this.settings.adminPasswordHash);
+
+                if (curInput) curInput.value = hasHash ? this.settings.adminPasswordHash : '';
+                if (badge) {
+                    if (hasHash) {
+                        badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700';
+                        badge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> SHA-256 Aktif';
+                    } else {
+                        badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-700';
+                        badge.innerText = 'Belum Diatur';
+                    }
+                }
+            },
+
+            async previewAdminPasswordHash() {
+                const val = document.getElementById('admin-new-pass')?.value || '';
+                const previewEl = document.getElementById('admin-preview-hash');
+                if (!previewEl) return;
+                if (!val) {
+                    previewEl.value = '';
+                    return;
+                }
+                previewEl.value = await this.sha256(val);
+            },
+
+            copyAdminHashValue(inputId) {
+                const el = document.getElementById(inputId);
+                if (!el || !el.value) {
+                    this.showToast('Belum ada nilai hash untuk disalin.', 'warning');
+                    return;
+                }
+                navigator.clipboard?.writeText(el.value).then(() => {
+                    this.showToast('Hash SHA-256 berhasil disalin!', 'success');
+                }).catch(() => {
+                    el.select();
+                    document.execCommand('copy');
+                    this.showToast('Hash SHA-256 berhasil disalin!', 'success');
+                });
+            },
+
+            toggleGasHelperPanel() {
+                const panel = document.getElementById('gas-security-helper');
+                if (panel) panel.classList.toggle('hidden');
+            },
+
+            copyGasSecurityCode() {
+                const snippet = `// === TAMBAHKAN DI doPost(e) GOOGLE APPS SCRIPT (Code.gs) ===
+// 1) Mendukung aksi updateAdminPassword (memperbarui hash SHA-256 di sheet Guru & Pengaturan Sekolah)
+if (action === 'updateAdminPassword') {
+  var hashVal = String(payload.passwordHash || '').trim().toLowerCase();
+  var targetUser = String(payload.username || 'admin').trim().toLowerCase();
+  if (!/^[a-f0-9]{64}$/.test(hashVal)) {
+    return jsonResponse({ status: 'error', message: 'Format hash SHA-256 tidak valid' });
+  }
+  // Update kolom Password pada sheet Guru untuk akun Admin
+  var guruSheet = ss.getSheetByName('Guru');
+  if (guruSheet && guruSheet.getLastRow() > 1) {
+    var gData = guruSheet.getDataRange().getValues();
+    var gHeaders = gData[0].map(function(h){ return String(h).trim().toLowerCase(); });
+    var uCol = gHeaders.indexOf('username');
+    var pCol = gHeaders.indexOf('password');
+    if (uCol > -1 && pCol > -1) {
+      for (var i = 1; i < gData.length; i++) {
+        if (String(gData[i][uCol]).trim().toLowerCase() === targetUser) {
+          guruSheet.getRange(i + 1, pCol + 1).setValue(hashVal);
+        }
+      }
+    }
+  }
+  // Simpan juga pada sheet Pengaturan Sekolah (otomatis buat header 'Admin Password Hash' jika belum ada)
+  var cfgSheet = ss.getSheetByName('Pengaturan Sekolah') || ss.insertSheet('Pengaturan Sekolah');
+  if (cfgSheet.getLastRow() === 0) {
+    cfgSheet.appendRow(['Kunci', 'Nama Sekolah', 'Alamat Sekolah', 'Tahun Ajaran', 'URL Logo', 'Hari Efektif', 'Admin Password Hash', 'Waktu Update']);
+  }
+  var cHeaders = cfgSheet.getRange(1, 1, 1, cfgSheet.getLastColumn()).getValues()[0];
+  var hCol = cHeaders.indexOf('Admin Password Hash');
+  if (hCol === -1) {
+    hCol = cHeaders.length;
+    cfgSheet.getRange(1, hCol + 1).setValue('Admin Password Hash');
+  }
+  var rowIdx = Math.max(2, cfgSheet.getLastRow());
+  cfgSheet.getRange(rowIdx, hCol + 1).setValue(hashVal);
+  return jsonResponse({ status: 'success', message: 'Password hash admin berhasil disimpan ke Spreadsheet' });
+}
+
+// 2) Saat action === 'login', cocokkan password dengan teks biasa ATAU hash SHA-256:
+// var isMatch = (storedPass === inputPass) || (storedPass.toLowerCase() === String(payload.passwordHash || '').toLowerCase());`;
+
+                navigator.clipboard?.writeText(snippet).then(() => {
+                    this.showToast('Snippet Code.gs berhasil disalin ke clipboard!', 'success');
+                }).catch(() => {
+                    this.showToast('Gagal menyalin otomatis. Cek izin clipboard browser.', 'warning');
+                });
+            },
+
+            async saveAdminPasswordHash() {
+                if (!this.currentUser || String(this.currentUser.role).toLowerCase() !== 'admin') {
+                    this.logActivity({
+                        risk: 'Kritis',
+                        action: 'Percobaan Ubah Password Admin Ilegal',
+                        status: 'Diblokir',
+                        note: 'Pengguna non-admin mencoba mengubah password hash Admin.'
+                    });
+                    this.showToast('Akses ditolak! Hanya Admin yang dapat mengubah password Admin.', 'error');
+                    return;
+                }
+
+                const newPass = document.getElementById('admin-new-pass')?.value || '';
+                const confirmPass = document.getElementById('admin-confirm-pass')?.value || '';
+
+                if (newPass.length < 6) {
+                    this.showToast('Password baru minimal 6 karakter!', 'error');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    this.showToast('Konfirmasi password tidak cocok!', 'error');
+                    return;
+                }
+
+                this.showLoading('Menyimpan Password Hash...', 'Mengenkripsi password Admin dengan SHA-256...');
+
+                try {
+                    const hashHex = await this.sha256(newPass);
+                    this.settings.adminPasswordHash = hashHex;
+                    this.saveSettingsToLocal();
+                    this.renderAdminHashUI();
+
+                    let cloudSynced = false;
+                    if (this.settings.sheetEndpoint) {
+                        this.updateLoading('Menyinkronkan Hash SHA-256 ke Spreadsheet...');
+                        const adminUsername = this.currentUser?.username || 'admin';
+
+                        // Lapis 1: Coba action khusus updateAdminPassword (jika GAS sudah terbaru)
+                        const resSpecial = await this.apiCall('updateAdminPassword', 'Guru', {
+                            username: adminUsername,
+                            passwordHash: hashHex
+                        });
+                        if (resSpecial && resSpecial.status === 'success') {
+                            cloudSynced = true;
+                        } else {
+                            // Lapis 2: Fallback perbarui langsung kolom Password di sheet Guru
+                            const resGuru = await this.apiCall('update', 'Guru', {
+                                keyField: 'Username',
+                                keyValue: adminUsername,
+                                data: { Password: hashHex }
+                            });
+                            if (resGuru && resGuru.status === 'success') {
+                                cloudSynced = true;
+                            }
+                        }
+
+                        // Lapis 3: Simpan juga ke sheet Pengaturan Sekolah
+                        const settingsPayload = {
+                            "Kunci": "IDENTITAS_SEKOLAH",
+                            "Nama Sekolah": this.settings.namaSekolah || '',
+                            "Alamat Sekolah": this.settings.alamatSekolah || '',
+                            "Tahun Ajaran": this.settings.tahunAjaran || '',
+                            "URL Logo": this.settings.logoSekolah || '',
+                            "Hari Efektif": this.settings.hariEfektif || '',
+                            "Admin Password Hash": hashHex,
+                            "Waktu Update": new Date().toISOString()
+                        };
+                        const resCfg = await this.apiCall('upsert', 'Pengaturan Sekolah', {
+                            keyField: 'Kunci',
+                            keyValue: 'IDENTITAS_SEKOLAH',
+                            data: settingsPayload
+                        });
+                        if (resCfg && resCfg.status === 'success') {
+                            cloudSynced = true;
+                        }
+                    }
+
+                    // Bersihkan input password agar tidak tertinggal di DOM
+                    if (document.getElementById('admin-new-pass')) document.getElementById('admin-new-pass').value = '';
+                    if (document.getElementById('admin-confirm-pass')) document.getElementById('admin-confirm-pass').value = '';
+                    if (document.getElementById('admin-preview-hash')) document.getElementById('admin-preview-hash').value = '';
+
+                    this.logActivity({
+                        risk: 'Sedang',
+                        action: 'Ubah Password Hash Admin',
+                        status: 'Berhasil',
+                        note: `Password Admin diperbarui ke SHA-256 (${hashHex.substring(0, 14)}...). Sinkron Cloud: ${cloudSynced ? 'Berhasil' : 'Lokal saja'}.`
+                    });
+
+                    if (cloudSynced || !this.settings.sheetEndpoint) {
+                        this.showToast('Password Admin berformat Hash SHA-256 berhasil disimpan!', 'success');
+                    } else {
+                        const helper = document.getElementById('gas-security-helper');
+                        if (helper) helper.classList.remove('hidden');
+                        this.showToast('Hash aktif di perangkat ini, namun database GAS perlu snippet updateAdminPassword (lihat panduan di bawah).', 'warning');
+                    }
+                } catch (err) {
+                    console.error('Gagal menyimpan hash password admin:', err);
+                    this.showToast('Terjadi kesalahan saat mengenkripsi password.', 'error');
+                } finally {
+                    this.hideLoading();
+                }
+            },
+
+            // =========================================================================
+            // UNGGAH LOGO SEKOLAH DALAM FORMAT BASE64
+            // =========================================================================
+
+            handleLogoFileUpload(event) {
+                const file = event.target?.files?.[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    this.showToast('File harus berupa gambar (PNG, JPG, WebP, atau SVG).', 'error');
+                    event.target.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const rawDataUrl = e.target?.result;
+                    if (!rawDataUrl) return;
+
+                    // Kompresi & ubah ukuran melalui canvas agar pas di bawah batas 50.000 karakter sel Google Sheets
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            const maxDim = 220;
+                            let w = img.naturalWidth || img.width || 180;
+                            let h = img.naturalHeight || img.height || 180;
+                            if (w > maxDim || h > maxDim) {
+                                const scale = Math.min(maxDim / w, maxDim / h);
+                                w = Math.max(1, Math.round(w * scale));
+                                h = Math.max(1, Math.round(h * scale));
+                            }
+
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.clearRect(0, 0, w, h);
+                            ctx.drawImage(img, 0, 0, w, h);
+
+                            let finalBase64 = canvas.toDataURL('image/png');
+                            if (finalBase64.length > 42000) {
+                                finalBase64 = canvas.toDataURL('image/webp', 0.85);
+                            }
+                            if (finalBase64.length > 42000) {
+                                // Isi latar putih jika harus fallback ke JPEG
+                                ctx.globalCompositeOperation = 'destination-over';
+                                ctx.fillStyle = '#ffffff';
+                                ctx.fillRect(0, 0, w, h);
+                                finalBase64 = canvas.toDataURL('image/jpeg', 0.82);
+                            }
+
+                            const inpLogo = document.getElementById('setting-logo');
+                            if (inpLogo) inpLogo.value = finalBase64;
+                            this.settings.logoSekolah = finalBase64;
+                            this.saveSettingsToLocal();
+                            this.updateAppHeader();
+                            this.updateLogoPreview();
+
+                            const kbSize = (finalBase64.length / 1024).toFixed(1);
+                            this.logActivity({
+                                risk: 'Rendah',
+                                action: 'Upload Logo Sekolah (Base64)',
+                                status: 'Berhasil',
+                                note: `Logo "${file.name}" dikonversi ke Base64 (${w}x${h}px, ${kbSize} KB).`
+                            });
+                            this.showToast(`Logo berhasil dikonversi ke Base64 (${kbSize} KB). Klik "Simpan Identitas" untuk menyinkronkan ke Cloud.`, 'success');
+                        } catch (err) {
+                            console.error('Error kompresi logo Base64:', err);
+                            this.showToast('Gagal mengompresi gambar ke Base64.', 'error');
+                        }
+                    };
+                    img.onerror = () => {
+                        this.showToast('Gambar tidak dapat dibaca. Coba file PNG atau JPG lain.', 'error');
+                    };
+                    img.src = rawDataUrl;
+                };
+                reader.readAsDataURL(file);
+                event.target.value = '';
+            },
+
+            updateLogoPreview() {
+                const val = document.getElementById('setting-logo')?.value.trim() || this.settings.logoSekolah || '';
+                const imgEl = document.getElementById('setting-logo-preview-img');
+                const iconEl = document.getElementById('setting-logo-preview-icon');
+                const infoEl = document.getElementById('setting-logo-info');
+
+                if (val) {
+                    if (imgEl) {
+                        imgEl.src = val;
+                        imgEl.classList.remove('hidden');
+                    }
+                    if (iconEl) iconEl.classList.add('hidden');
+                    if (infoEl) {
+                        if (val.startsWith('data:image/')) {
+                            const kb = (val.length / 1024).toFixed(1);
+                            infoEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Format Base64 aktif</span> (${kb} KB / ${val.length.toLocaleString('id-ID')} karakter). Siap digunakan di Header & PDF.`;
+                        } else {
+                            infoEl.innerHTML = `<span class="text-blue-600 dark:text-blue-400 font-bold">Format URL aktif.</span> Anda tetap dapat menggantinya dengan unggah gambar Base64 kapan saja.`;
+                        }
+                    }
+                } else {
+                    if (imgEl) {
+                        imgEl.src = '';
+                        imgEl.classList.add('hidden');
+                    }
+                    if (iconEl) iconEl.classList.remove('hidden');
+                    if (infoEl) {
+                        infoEl.innerText = 'Format PNG/JPG/WebP/SVG. Gambar otomatis dikompresi menjadi Base64 agar aman disimpan ke Spreadsheet.';
+                    }
+                }
+            },
+
+            removeSchoolLogo() {
+                const inpLogo = document.getElementById('setting-logo');
+                if (inpLogo) inpLogo.value = '';
+                this.settings.logoSekolah = '';
+                this.saveSettingsToLocal();
+                this.updateAppHeader();
+                this.updateLogoPreview();
+                this.showToast('Logo sekolah dihapus. Klik "Simpan Identitas" untuk memperbarui Cloud.', 'info');
+            },
+
+            // =========================================================================
+            // LOG AKTIVITAS & DETEKSI PERETAS (KHUSUS ADMIN)
+            // =========================================================================
+
+            getDeviceInfo() {
+                const ua = navigator.userAgent || '';
+                let deviceType = 'Desktop';
+                if (/Tablet|iPad/i.test(ua)) deviceType = 'Tablet';
+                else if (/Mobile|Android|iPhone|iPod/i.test(ua)) deviceType = 'Mobile';
+
+                let os = 'OS Lainnya';
+                if (/Windows NT/i.test(ua)) os = 'Windows';
+                else if (/Android/i.test(ua)) os = 'Android';
+                else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+                else if (/Mac OS X/i.test(ua)) os = 'macOS';
+                else if (/Linux/i.test(ua)) os = 'Linux';
+
+                let browser = 'Browser';
+                if (/Edg\//i.test(ua)) browser = 'Edge';
+                else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+                else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+                else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+                else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+                const res = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+                return `${deviceType} • ${os} / ${browser} (${res})`;
+            },
+
+            async detectDeviceLocation() {
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'WIB';
+                const lang = navigator.language || 'id-ID';
+                this.deviceLocation = `Zona ${tz} (${lang})`;
+
+                const updateLocBadge = () => {
+                    const badge = document.getElementById('log-device-loc-badge');
+                    if (badge) {
+                        badge.innerHTML = `<i class="fa-solid fa-location-dot text-primary"></i> Lokasi Sesi: ${this.escapeHTML(this.deviceLocation)}`;
+                    }
+                };
+                updateLocBadge();
+
+                // Coba ambil IP & Kota publik secara non-blocking untuk forensik log
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 3500);
+                    const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (res.ok) {
+                        const geo = await res.json();
+                        const city = geo.city || geo.region || '';
+                        const country = geo.country_name || geo.country || '';
+                        const ip = geo.ip || '';
+                        const locParts = [city, country].filter(Boolean).join(', ');
+                        if (locParts || ip) {
+                            this.deviceLocation = `${locParts || tz}${ip ? ` (IP: ${ip})` : ''}`;
+                            updateLocBadge();
+                        }
+                    }
+                } catch (e) {
+                    // Tetap gunakan fallback Zona Waktu + Bahasa jika offline / diblokir CORS
+                }
+            },
+
+            loadActivityLogsFromLocal() {
+                try {
+                    const raw = localStorage.getItem('kaih_activity_logs');
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    this.activityLogs = Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    this.activityLogs = [];
+                }
+            },
+
+            saveActivityLogsToLocal() {
+                try {
+                    if (this.activityLogs.length > 500) {
+                        this.activityLogs = this.activityLogs.slice(0, 500);
+                    }
+                    localStorage.setItem('kaih_activity_logs', JSON.stringify(this.activityLogs));
+                } catch (e) {
+                    console.warn('Gagal menyimpan log aktivitas lokal:', e);
+                }
+            },
+
+            logActivity({ risk = 'Rendah', user = '', action = 'Aktivitas', status = 'Berhasil', note = '', syncCloud = true } = {}) {
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const waktuStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+                const actor = user || (this.currentUser
+                    ? `${this.currentUser.nama} (${this.currentUser.role})`
+                    : 'Tamu / Anonim');
+
+                const entry = {
+                    id: `${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+                    waktu: waktuStr,
+                    risiko: risk,
+                    pengguna: actor,
+                    perangkat: this.getDeviceInfo(),
+                    lokasi: this.deviceLocation || (Intl.DateTimeFormat().resolvedOptions().timeZone || 'Tidak diketahui'),
+                    aksi: action,
+                    status: status,
+                    keterangan: note || '-'
+                };
+
+                this.activityLogs.unshift(entry);
+                this.saveActivityLogsToLocal();
+
+                // Jika menu Log Aktivitas sedang dibuka, perbarui tabel langsung
+                if (!document.getElementById('view-logs')?.classList.contains('hidden')) {
+                    this.renderActivityLogs();
+                }
+
+                // Kirim salinan log ke Spreadsheet secara asinkron di latar belakang (non-blocking)
+                if (syncCloud && this.settings.sheetEndpoint && navigator.onLine) {
+                    this.apiCall('create', 'Log Aktivitas', {
+                        data: {
+                            'ID Log': entry.id,
+                            'Waktu': entry.waktu,
+                            'Tingkat Resiko': entry.risiko,
+                            'Pengguna': entry.pengguna,
+                            'Perangkat': entry.perangkat,
+                            'Lokasi Device': entry.lokasi,
+                            'Aksi': entry.aksi,
+                            'Status': entry.status,
+                            'Keterangan': entry.keterangan
+                        }
+                    }).catch(() => {});
+                }
+            },
+
+            resetLogFilters() {
+                const s = document.getElementById('log-filter-search');
+                const r = document.getElementById('log-filter-risk');
+                const st = document.getElementById('log-filter-status');
+                if (s) s.value = '';
+                if (r) r.value = 'all';
+                if (st) st.value = 'all';
+                this.renderActivityLogs();
+            },
+
+            renderActivityLogs() {
+                const tbody = document.getElementById('activity-logs-tbody');
+                if (!tbody) return;
+
+                const locBadge = document.getElementById('log-device-loc-badge');
+                if (locBadge && this.deviceLocation) {
+                    locBadge.innerHTML = `<i class="fa-solid fa-location-dot text-primary"></i> Lokasi Sesi: ${this.escapeHTML(this.deviceLocation)}`;
+                }
+
+                // Hitung KPI dari seluruh log
+                const total = this.activityLogs.length;
+                const highCount = this.activityLogs.filter(l => l.risiko === 'Kritis' || l.risiko === 'Tinggi').length;
+                const blockedCount = this.activityLogs.filter(l => l.status === 'Gagal' || l.status === 'Diblokir' || l.status === 'Mencurigakan').length;
+                const safeCount = this.activityLogs.filter(l => l.risiko === 'Rendah' && l.status === 'Berhasil').length;
+
+                if (document.getElementById('log-kpi-total')) document.getElementById('log-kpi-total').innerText = total;
+                if (document.getElementById('log-kpi-high')) document.getElementById('log-kpi-high').innerText = highCount;
+                if (document.getElementById('log-kpi-blocked')) document.getElementById('log-kpi-blocked').innerText = blockedCount;
+                if (document.getElementById('log-kpi-safe')) document.getElementById('log-kpi-safe').innerText = safeCount;
+
+                const q = (document.getElementById('log-filter-search')?.value || '').trim().toLowerCase();
+                const riskFilter = document.getElementById('log-filter-risk')?.value || 'all';
+                const statusFilter = document.getElementById('log-filter-status')?.value || 'all';
+
+                const filtered = this.activityLogs.filter(l => {
+                    if (riskFilter !== 'all' && l.risiko !== riskFilter) return false;
+                    if (statusFilter !== 'all' && l.status !== statusFilter) return false;
+                    if (q) {
+                        const hay = `${l.waktu} ${l.risiko} ${l.pengguna} ${l.perangkat} ${l.lokasi} ${l.aksi} ${l.status} ${l.keterangan}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                const countBadge = document.getElementById('log-table-count');
+                if (countBadge) countBadge.innerText = `${filtered.length} Entri`;
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-10 text-center text-gray-400">Belum ada catatan aktivitas yang sesuai dengan filter.</td></tr>`;
+                    return;
+                }
+
+                const riskBadgeMap = {
+                    'Kritis': 'bg-red-600 text-white border-red-700',
+                    'Tinggi': 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 border-red-200 dark:border-red-800',
+                    'Sedang': 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+                    'Rendah': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                };
+                const statusBadgeMap = {
+                    'Berhasil': 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+                    'Gagal': 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+                    'Diblokir': 'bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300 border-red-200 dark:border-red-800',
+                    'Mencurigakan': 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 border-purple-200 dark:border-purple-800'
+                };
+
+                tbody.innerHTML = filtered.map(item => {
+                    const riskCls = riskBadgeMap[item.risiko] || 'bg-gray-100 text-gray-700 border-gray-200';
+                    const statusCls = statusBadgeMap[item.status] || 'bg-gray-100 text-gray-700 border-gray-200';
+                    const rowHighlight = item.risiko === 'Kritis' ? 'bg-red-50/40 dark:bg-red-900/10' : '';
+                    return `
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition ${rowHighlight}">
+                            <td class="px-3.5 py-2.5 font-mono text-[11px] text-gray-600 dark:text-gray-300 whitespace-nowrap">${this.escapeHTML(item.waktu)}</td>
+                            <td class="px-3.5 py-2.5 text-center whitespace-nowrap">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${riskCls}">${this.escapeHTML(item.risiko)}</span>
+                            </td>
+                            <td class="px-3.5 py-2.5 font-semibold text-gray-800 dark:text-gray-100 whitespace-nowrap">${this.escapeHTML(item.pengguna)}</td>
+                            <td class="px-3.5 py-2.5 text-[11px] text-gray-600 dark:text-gray-300">${this.escapeHTML(item.perangkat)}</td>
+                            <td class="px-3.5 py-2.5 text-[11px] text-gray-600 dark:text-gray-300">${this.escapeHTML(item.lokasi)}</td>
+                            <td class="px-3.5 py-2.5 font-bold text-gray-800 dark:text-gray-100 whitespace-nowrap">${this.escapeHTML(item.aksi)}</td>
+                            <td class="px-3.5 py-2.5 text-center whitespace-nowrap">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${statusCls}">${this.escapeHTML(item.status)}</span>
+                            </td>
+                            <td class="px-3.5 py-2.5 text-xs text-gray-600 dark:text-gray-300 leading-snug">${this.escapeHTML(item.keterangan)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            },
+
+            async syncActivityLogs(manual = true) {
+                if (!this.settings.sheetEndpoint) {
+                    if (manual) this.showToast('URL Database Cloud belum diatur di Pengaturan.', 'error');
+                    return;
+                }
+                if (manual) this.showLoading('Sinkronisasi Log Keamanan...', 'Menarik catatan Log Aktivitas dari Spreadsheet...');
+                try {
+                    const res = await this.apiCall('read', 'Log Aktivitas');
+                    if (res && res.status === 'success' && Array.isArray(res.data)) {
+                        const existingMap = new Map(this.activityLogs.map(l => [`${l.waktu}_${l.aksi}_${l.pengguna}`, l]));
+                        let added = 0;
+                        res.data.forEach(row => {
+                            const entry = {
+                                id: String(row['ID Log'] || row.id || Math.random().toString(36).substring(2, 9)),
+                                waktu: String(row['Waktu'] || '-'),
+                                risiko: String(row['Tingkat Resiko'] || 'Rendah'),
+                                pengguna: String(row['Pengguna'] || '-'),
+                                perangkat: String(row['Perangkat'] || '-'),
+                                lokasi: String(row['Lokasi Device'] || '-'),
+                                aksi: String(row['Aksi'] || '-'),
+                                status: String(row['Status'] || '-'),
+                                keterangan: String(row['Keterangan'] || '-')
+                            };
+                            const key = `${entry.waktu}_${entry.aksi}_${entry.pengguna}`;
+                            if (!existingMap.has(key)) {
+                                existingMap.set(key, entry);
+                                added++;
+                            }
+                        });
+                        this.activityLogs = Array.from(existingMap.values()).sort((a, b) => String(b.waktu).localeCompare(String(a.waktu)));
+                        this.saveActivityLogsToLocal();
+                        this.renderActivityLogs();
+                        if (manual) this.showToast(`Sinkronisasi selesai (${added} log baru ditarik dari Cloud).`, 'success');
+                    } else {
+                        if (manual) this.showToast('Sheet "Log Aktivitas" belum memiliki data di Cloud.', 'info');
+                    }
+                } catch (e) {
+                    console.warn('Gagal sinkronisasi log aktivitas:', e);
+                    if (manual) this.showToast('Gagal menarik log aktivitas dari Cloud.', 'error');
+                } finally {
+                    if (manual) this.hideLoading();
+                }
+            },
+
+            exportLogsExcel() {
+                if (typeof XLSX === 'undefined') {
+                    this.showToast('Pustaka Excel belum siap.', 'error');
+                    return;
+                }
+                if (this.activityLogs.length === 0) {
+                    this.showToast('Belum ada data log aktivitas untuk diekspor.', 'warning');
+                    return;
+                }
+                const rows = this.activityLogs.map((l, idx) => ({
+                    'No': idx + 1,
+                    'Waktu': l.waktu,
+                    'Tingkat Resiko': l.risiko,
+                    'Pengguna': l.pengguna,
+                    'Perangkat': l.perangkat,
+                    'Lokasi Device': l.lokasi,
+                    'Aksi': l.aksi,
+                    'Status': l.status,
+                    'Keterangan': l.keterangan
+                }));
+                const ws = XLSX.utils.json_to_sheet(rows);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Log Aktivitas');
+                XLSX.writeFile(wb, `Log_Keamanan_JIKA_HEBAT_${new Date().toISOString().split('T')[0]}.xlsx`);
+                this.showToast('Log Aktivitas berhasil diekspor ke Excel!', 'success');
+            },
+
+            clearActivityLogs() {
+                this.confirmAction('Hapus seluruh catatan Log Aktivitas di penyimpanan lokal perangkat ini?', 'Bersihkan Log Lokal', () => {
+                    this.activityLogs = [];
+                    this.saveActivityLogsToLocal();
+                    this.renderActivityLogs();
+                    this.showToast('Log aktivitas lokal telah dibersihkan.', 'success');
+                });
             }
         };
 
